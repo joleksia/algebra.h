@@ -93,7 +93,7 @@ float alg_clamp(float f, float a, float b) {
 
 
 float alg_lerp(float a, float b, float t) {
-    return (b - a * t + a);
+    return (a + (b - a) * t);
 }
 
 
