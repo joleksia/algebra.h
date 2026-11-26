@@ -33,8 +33,6 @@ bool alg_mat2ne(mat2, mat2);
 
 mat2 alg_mat2neg(mat2);
 
-mat2 alg_mat2transpose(mat2);
-
 mat2 alg_mat2inv(mat2);
 
 /* Scalar operations */
@@ -134,14 +132,6 @@ mat2 alg_mat2neg(mat2 a) {
     mat2 m = alg_mat2(0.0);
     m.m00 = -a.m00; m.m01 = -a.m01;
     m.m10 = -a.m10; m.m11 = -a.m11;
-    return (m);
-}
-
-
-mat2 alg_mat2transpose(mat2 a) {
-    mat2 m = alg_mat2(0.0);
-    m.m00 = a.m00; m.m01 = a.m10;
-    m.m10 = a.m01; m.m11 = a.m11;
     return (m);
 }
 

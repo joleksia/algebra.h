@@ -44,9 +44,6 @@ namespace alg {
 	mat2 neg<mat2>(mat2);
     
     template <>
-	mat2 transpose<mat2>(mat2);
-    
-    template <>
 	mat2 inv<mat2>(mat2);
 
     /* Scalar operations */
@@ -165,15 +162,6 @@ namespace alg {
         mat2 m = alg::init<mat2>(0.0);
         m.m00 = -a.m00; m.m01 = -a.m01;
         m.m10 = -a.m10; m.m11 = -a.m11;
-        return (m);
-	}
-   
-
-    template <>
-	mat2 transpose<mat2>(mat2 a) {
-        mat2 m = alg::init<mat2>(0.0);
-        m.m00 = a.m00; m.m01 = a.m10;
-        m.m10 = a.m01; m.m11 = a.m11;
         return (m);
 	}
    

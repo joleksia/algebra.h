@@ -34,8 +34,6 @@ bool alg_mat4noeq(mat4, mat4);
 
 mat4 alg_mat4neg(mat4);
 
-mat4 alg_mat4transpose(mat4);
-
 mat4 alg_mat4inv(mat4);
 
 /* Scalar operations */
@@ -60,7 +58,7 @@ mat4 alg_mat4lookat(vec3, vec3, vec3);
 
 mat4 alg_mat4scale(vec3);
 
-mat4 alg_mat4translate(vec3);
+mat4 alg_mat4trans(vec3);
 
 mat4 alg_mat4frust(float, float, float, float, float, float);
 
@@ -177,16 +175,6 @@ mat4 alg_mat4neg(mat4 a) {
 }
 
 
-mat4 alg_mat4transpose(mat4 a) {
-    mat4 m = alg_mat4(0.0);
-    m.m00 = a.m00; m.m01 = a.m10; m.m02 = a.m20; m.m03 = a.m30;
-    m.m10 = a.m01; m.m11 = a.m11; m.m12 = a.m21; m.m13 = a.m31;
-    m.m20 = a.m02; m.m21 = a.m12; m.m22 = a.m22; m.m23 = a.m32;
-    m.m30 = a.m03; m.m31 = a.m13; m.m32 = a.m23; m.m33 = a.m33;
-    return (m);
-}
-
-
 mat4 alg_mat4inv(mat4 a) {
     float det = alg_mat4det(a);
     if (det == 0.0f) {
@@ -297,14 +285,14 @@ mat4 alg_mat4rotateat(vec3 pivot, vec3 axis, float angle) {
     mat4 m = alg_mat4(1.0f);
     
     /* translate 'm' by 'pivot' */
-    m = alg_mat4translate(pivot);
+    m = alg_mat4trans(pivot);
 
     /* rotate 'm' by 'axis' */
     m = alg_mat4rotate(axis, angle);
 
     /* translate 'm' back by 'pivot' */
     pivot = alg_vec3neg(pivot);
-    m = alg_mat4translate(pivot);
+    m = alg_mat4trans(pivot);
     return (m);
 }
 
@@ -336,7 +324,7 @@ mat4 alg_mat4scale(vec3 v) {
 }
 
 
-mat4 alg_mat4translate(vec3 v) {
+mat4 alg_mat4trans(vec3 v) {
     mat4 m = alg_mat4(0.0);
     m.m00 = 1.0f; m.m01 = 0.0f; m.m02 = 0.0f; m.m03 = 0.0f;
     m.m10 = 0.0f; m.m11 = 1.0f; m.m12 = 0.0f; m.m13 = 0.0f;
