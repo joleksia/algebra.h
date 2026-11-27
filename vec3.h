@@ -427,54 +427,54 @@ vec3 alg_vec3modf(vec3 a, float f) {
 
 vec3 alg_vec3min(vec3 a, vec3 b) {
     vec3 v = alg_vec3(
-        alg_min(a.x, b.x),
-        alg_min(a.y, b.y),
-        alg_min(a.z, b.z)
+        alg_minf(a.x, b.x),
+        alg_minf(a.y, b.y),
+        alg_minf(a.z, b.z)
     ); return (v);
 }
 
 
 vec3 alg_vec3minf(vec3 a, float f) {
     vec3 v = alg_vec3(
-        alg_min(a.x, f),
-        alg_min(a.y, f),
-        alg_min(a.z, f)
+        alg_minf(a.x, f),
+        alg_minf(a.y, f),
+        alg_minf(a.z, f)
     ); return (v);
 }
 
 
 vec3 alg_vec3max(vec3 a, vec3 b) {
     vec3 v = alg_vec3(
-        alg_max(a.x, b.x),
-        alg_max(a.y, b.y),
-        alg_max(a.z, b.z)
+        alg_maxf(a.x, b.x),
+        alg_maxf(a.y, b.y),
+        alg_maxf(a.z, b.z)
     ); return (v);
 }
 
 
 vec3 alg_vec3maxf(vec3 a, float f) {
     vec3 v = alg_vec3(
-        alg_max(a.x, f),
-        alg_max(a.y, f),
-        alg_max(a.z, f)
+        alg_maxf(a.x, f),
+        alg_maxf(a.y, f),
+        alg_maxf(a.z, f)
     ); return (v);
 }
 
 
 vec3 alg_vec3clamp(vec3 a, vec3 lo, vec3 hi) {
     vec3 v = alg_vec3(
-        alg_clamp(a.x, lo.x, hi.x),
-        alg_clamp(a.y, lo.y, hi.y),
-        alg_clamp(a.z, lo.z, hi.z)
+        alg_clampf(a.x, lo.x, hi.x),
+        alg_clampf(a.y, lo.y, hi.y),
+        alg_clampf(a.z, lo.z, hi.z)
     ); return (v);
 }
 
 
 vec3 alg_vec3clampf(vec3 a, float lo, float hi) {
     vec3 v = alg_vec3(
-        alg_clamp(a.x, lo, hi),
-        alg_clamp(a.y, lo, hi),
-        alg_clamp(a.z, lo, hi)
+        alg_clampf(a.x, lo, hi),
+        alg_clampf(a.y, lo, hi),
+        alg_clampf(a.z, lo, hi)
     ); return (v);
 }
 
@@ -482,9 +482,9 @@ vec3 alg_vec3clampf(vec3 a, float lo, float hi) {
 
 vec3 alg_vec3lerp(vec3 a, vec3 b, float t) {
     vec3 v = alg_vec3(
-        alg_lerp(a.x, b.x, t),
-        alg_lerp(a.y, b.y, t),
-        alg_lerp(a.z, b.z, t)
+        alg_lerpf(a.x, b.x, t),
+        alg_lerpf(a.y, b.y, t),
+        alg_lerpf(a.z, b.z, t)
     ); return (v);
 }
 

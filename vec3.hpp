@@ -128,19 +128,19 @@ namespace alg {
 	vec3 min<vec3>(vec3, vec3);
 
     template <>
-	vec3 minf<vec3>(vec3, float);
+	vec3 min<vec3>(vec3, float);
 
     template <>
 	vec3 max<vec3>(vec3, vec3);
 
     template <>
-	vec3 maxf<vec3>(vec3, float);
+	vec3 max<vec3>(vec3, float);
 
     template <>
 	vec3 clamp<vec3>(vec3, vec3, vec3);
 
     template <>
-	vec3 clampf<vec3>(vec3, float, float);
+	vec3 clamp<vec3>(vec3, float, float);
 
     /* Interpolation */
 
@@ -154,21 +154,12 @@ namespace alg {
 	vec3 smoothstep<vec3>(vec3, vec3, vec3);
 
     /* Geometric operations */
-
-    template <>
-	vec3 perp<vec3>(vec3);
-
-    template <>
-	vec3 reflect<vec3>(vec3, vec3);
-
-    template <>
-	vec3 refract<vec3>(vec3, vec3, float);
-
-    template <>
-	float angle<vec3>(vec3, vec3);
     
     template <>
 	vec3 rotate<vec3>(vec3, vec3, float);
+
+    template <>
+	float angle<vec3>(vec3, vec3);
 
 };
 
@@ -578,7 +569,7 @@ namespace alg {
 
 
     template <>
-    vec3 minf<vec3>(vec3 a, float f) {
+    vec3 min<vec3>(vec3 a, float f) {
         vec3 v = alg::init<vec3>(
             min(a.x, f),
             min(a.y, f),
@@ -598,7 +589,7 @@ namespace alg {
 
 
     template <>
-    vec3 maxf<vec3>(vec3 a, float f) {
+    vec3 max<vec3>(vec3 a, float f) {
         vec3 v = alg::init<vec3>(
             max(a.x, f),
             max(a.y, f),
@@ -618,7 +609,7 @@ namespace alg {
 
 
     template <>
-    vec3 clampf<vec3>(vec3 a, float lo, float hi) {
+    vec3 clamp<vec3>(vec3 a, float lo, float hi) {
         vec3 v = alg::init<vec3>(
             clamp(a.x, lo, hi),
             clamp(a.y, lo, hi),
@@ -659,30 +650,34 @@ namespace alg {
 
     /* Geometric operations */
 
-    template <>
-    vec3 reflect<vec3>(vec3 a, vec3 n) {
-        float d = alg::dot<vec3>(a, n);
-        vec3  v = alg::init<vec3>(
-            a.x - 2.0f * d * n.x,
-            a.y - 2.0f * d * n.y,
-            a.z - 2.0f * d * n.z
+    /* Euler-Rodrigues Formula:
+     *      
+     *      v' = v + 2a(w * x) + 2(w * (w * x))
+     *
+     * - https://en.wikipedia.org/w/index.php?title=Euler%E2%80%93Rodrigues_formula
+     * - https://en.wikipedia.org/w/index.php?title=Euler%E2%80%93Rodrigues_formula#Vector_formulation
+     * */
+    vec3 alg_vec3rotate(vec3 x, vec3 axis, float angle) {
+        float sn = sinf(angle / 2.0);
+        float cs = cosf(angle / 2.0);
+        vec3  n = alg::norm<vec3>(axis);
+        float a = n.x * sn;
+        float b = n.y * sn;
+        float c = n.z * sn;
+
+        vec3 w = alg::init<vec3>(a, b, c);
+        vec3 v = alg::init<vec3>(
+            x.x + 2.0 * cs * (w.x * x.x) + 2.0 * (w.x * (w.x * x.x)),
+            x.y + 2.0 * cs * (w.y * x.y) + 2.0 * (w.y * (w.y * x.y)),
+            x.z + 2.0 * cs * (w.z * x.z) + 2.0 * (w.z * (w.z * x.z))
         ); return (v);
     }
 
 
     template <>
-    vec3 refract<vec3>(vec3 a, vec3 n, float eta) {
-        float d0 = alg::dot<vec3>(a, n);
-        float d1 = 1.0f - eta * eta * (1.0 - d0 * d0);
-        vec3  v = alg::init<vec3>(0.0);
-        if (d1 >= 0) {
-            d1 = sqrtf(d1);
-            v.x = eta * a.x - (eta * d0 + d1) * n.x;
-            v.y = eta * a.y - (eta * d0 + d1) * n.y;
-            v.z = eta * a.z - (eta * d0 + d1) * n.z;
-        }
-
-        return (v);
+    float angle<vec3>(vec3 a, vec3 b) {
+        vec3 cross = alg::cross<vec3>(a, b);
+        return (atan2(alg::ln<vec3>(cross), alg::dot<vec3>(a, b)));
     }
 
 };
