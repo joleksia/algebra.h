@@ -22,15 +22,15 @@ ivec3 alg_ivec3div(ivec3, ivec3);
 
 ivec3 alg_ivec3mod(ivec3, ivec3);
 
-ivec3 alg_ivec3addi(ivec3, int);
+ivec3 alg_ivec3adds(ivec3, int);
 
-ivec3 alg_ivec3subi(ivec3, int);
+ivec3 alg_ivec3subs(ivec3, int);
 
-ivec3 alg_ivec3muli(ivec3, int);
+ivec3 alg_ivec3muls(ivec3, int);
 
-ivec3 alg_ivec3divi(ivec3, int);
+ivec3 alg_ivec3divs(ivec3, int);
 
-ivec3 alg_ivec3modi(ivec3, int);
+ivec3 alg_ivec3mods(ivec3, int);
 
 ivec3 alg_ivec3mulm(ivec3, mat3);
 
@@ -72,29 +72,17 @@ ivec3 alg_ivec3sign(ivec3);
 
 ivec3 alg_ivec3sqrt(ivec3);
 
-ivec3 alg_ivec3pow(ivec3, int);
-
 /* Constraints */
 
 ivec3 alg_ivec3min(ivec3, ivec3);
 
-ivec3 alg_ivec3mini(ivec3, int);
-
 ivec3 alg_ivec3max(ivec3, ivec3);
-
-ivec3 alg_ivec3maxi(ivec3, int);
 
 ivec3 alg_ivec3clamp(ivec3, ivec3, ivec3);
 
-ivec3 alg_ivec3clampi(ivec3, int, int);
-
 /* Interpolation */
 
-ivec3 alg_ivec3lerpi(ivec3, ivec3, float);
-
-ivec3 alg_ivec3step(ivec3, ivec3);
-
-ivec3 alg_ivec3smoothstep(ivec3, ivec3, ivec3);
+ivec3 alg_ivec3lerp(ivec3, ivec3, float);
 
 /* Geometric operations */
 
@@ -107,19 +95,12 @@ float alg_ivec3angle(ivec3, ivec3);
 #  define _ivec3_impl_h_ 1
 #
 #  include <math.h>
+#  include <stdlib.h>
 #  include "utils.h"
 
 /* Properties */
 
 ivec3 alg_ivec3(int x, int y, int z) {
-    ivec3 v;
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    return (v);
-}
-
-ivec3 alg_ivec3init(int x, int y, int z) {
     ivec3 v;
     v.x = x;
     v.y = y;
@@ -176,45 +157,45 @@ ivec3 alg_ivec3mod(ivec3 a, ivec3 b) {
 
 ivec3 alg_ivec3adds(ivec3 a, int s) {
     ivec3 v = alg_ivec3(
-        a.x + i,
-        a.y + i,
-        a.z + i
+        a.x + s,
+        a.y + s,
+        a.z + s
     ); return (v);
 }
 
 
 ivec3 alg_ivec3subs(ivec3 a, int s) {
     ivec3 v = alg_ivec3(
-        a.x - i,
-        a.y - i,
-        a.z - i
+        a.x - s,
+        a.y - s,
+        a.z - s
     ); return (v);
 }
 
 
 ivec3 alg_ivec3muls(ivec3 a, int s) {
     ivec3 v = alg_ivec3(
-        a.x * i,
-        a.y * i,
-        a.z * i
+        a.x * s,
+        a.y * s,
+        a.z * s
     ); return (v);
 }
 
 
 ivec3 alg_ivec3divs(ivec3 a, int s) {
     ivec3 v = alg_ivec3(
-        i != 0 ? a.x / i : 0,
-        i != 0 ? a.y / i : 0,
-        i != 0 ? a.z / i : 0
+        s != 0 ? a.x / s : 0,
+        s != 0 ? a.y / s : 0,
+        s != 0 ? a.z / s : 0
     ); return (v);
 }
 
 
 ivec3 alg_ivec3mods(ivec3 a, int s) {
     ivec3 v = alg_ivec3(
-        a.x % i, 
-        a.y % i, 
-        a.z % i 
+        a.x % s, 
+        a.y % s, 
+        a.z % s 
     ); return (v);
 }
 
@@ -334,9 +315,9 @@ ivec3 alg_ivec3neg(ivec3 a) {
 
 ivec3 alg_ivec3abs(ivec3 a) {
     ivec3 v = alg_ivec3(
-        fabsf(a.x),
-        fabsf(a.y),
-        fabsf(a.z)
+        abs(a.x),
+        abs(a.y),
+        abs(a.z)
     ); return (v);
 }
 
@@ -358,131 +339,41 @@ ivec3 alg_ivec3sqrt(ivec3 a) {
     ); return (v);
 }
 
-
-ivec3 alg_ivec3pow(ivec3 a, int i) {
-    ivec3 v = alg_ivec3(
-        pow(a.x, i),
-        pow(a.y, i),
-        pow(a.z, i)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3fract(ivec3 a) {
-    ivec3 v = alg_ivec3(
-        alg_fract(a.x),
-        alg_fract(a.y),
-        alg_fract(a.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3floor(ivec3 a) {
-    ivec3 v = alg_ivec3(
-        floorf(a.x),
-        floorf(a.y),
-        floorf(a.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3ceil(ivec3 a) {
-    ivec3 v = alg_ivec3(
-        ceilf(a.x),
-        ceilf(a.y),
-        ceilf(a.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3round(ivec3 a) {
-    ivec3 v = alg_ivec3(
-        roundf(a.x),
-        roundf(a.y),
-        roundf(a.z)
-    ); return (v);
-}
-
 /* Constraints */
 
 ivec3 alg_ivec3min(ivec3 a, ivec3 b) {
     ivec3 v = alg_ivec3(
-        alg_mini(a.x, b.x),
-        alg_mini(a.y, b.y),
-        alg_mini(a.z, b.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3minf(ivec3 a, int i) {
-    ivec3 v = alg_ivec3(
-        alg_mini(a.x, i),
-        alg_mini(a.y, i),
-        alg_mini(a.z, i)
+        alg_min(a.x, b.x),
+        alg_min(a.y, b.y),
+        alg_min(a.z, b.z)
     ); return (v);
 }
 
 
 ivec3 alg_ivec3max(ivec3 a, ivec3 b) {
     ivec3 v = alg_ivec3(
-        alg_maxi(a.x, b.x),
-        alg_maxi(a.y, b.y),
-        alg_maxi(a.z, b.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3maxf(ivec3 a, int i) {
-    ivec3 v = alg_ivec3(
-        alg_maxi(a.x, i),
-        alg_maxi(a.y, i),
-        alg_maxi(a.z, i)
+        alg_max(a.x, b.x),
+        alg_max(a.y, b.y),
+        alg_max(a.z, b.z)
     ); return (v);
 }
 
 
 ivec3 alg_ivec3clamp(ivec3 a, ivec3 lo, ivec3 hi) {
     ivec3 v = alg_ivec3(
-        alg_clampi(a.x, lo.x, hi.x),
-        alg_clampi(a.y, lo.y, hi.y),
-        alg_clampi(a.z, lo.z, hi.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3clampf(ivec3 a, int lo, int hi) {
-    ivec3 v = alg_ivec3(
-        alg_clampi(a.x, lo, hi),
-        alg_clampi(a.y, lo, hi),
-        alg_clampi(a.z, lo, hi)
+        alg_clamp(a.x, lo.x, hi.x),
+        alg_clamp(a.y, lo.y, hi.y),
+        alg_clamp(a.z, lo.z, hi.z)
     ); return (v);
 }
 
 /* Interpolation */
 
-ivec3 alg_ivec3lerpi(ivec3 a, ivec3 b, float t) {
+ivec3 alg_ivec3lerp(ivec3 a, ivec3 b, float t) {
     ivec3 v = alg_ivec3(
-        alg_lerpi(a.x, b.x, t),
-        alg_lerpi(a.y, b.y, t),
-        alg_lerpi(a.z, b.z, t)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3step(ivec3 a, ivec3 x) {
-    ivec3 v = alg_ivec3(
-        alg_step(a.x, x.x),
-        alg_step(a.y, x.y),
-        alg_step(a.z, x.z)
-    ); return (v);
-}
-
-
-ivec3 alg_ivec3smoothstep(ivec3 e0, ivec3 e1, ivec3 x) {
-    ivec3 v = alg_ivec3(
-        alg_smoothstep(e0.x, e1.x, x.x),
-        alg_smoothstep(e0.y, e1.y, x.y),
-        alg_smoothstep(e0.z, e1.z, x.z)
+        alg_lerp(a.x, b.x, t),
+        alg_lerp(a.y, b.y, t),
+        alg_lerp(a.z, b.z, t)
     ); return (v);
 }
 

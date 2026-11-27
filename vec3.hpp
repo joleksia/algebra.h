@@ -9,6 +9,17 @@
 
 namespace alg {
 
+    /* Properties */
+
+    template <>
+	vec3 init<vec3>(float);
+
+    template <>
+	vec3 init<vec3>(float, float);
+
+    template <>
+	vec3 init<vec3>(float, float, float);
+
     /* Math operations */
 
     inline vec3 operator + (vec3, vec3);
@@ -69,17 +80,6 @@ namespace alg {
     
     inline vec3 &operator %= (vec3 &, float);
 
-    /* Properties */
-
-    template <>
-	vec3 init<vec3>(float);
-
-    template <>
-	vec3 init<vec3>(float, float);
-
-    template <>
-	vec3 init<vec3>(float, float, float);
-
     /* Distance operations */
 
     template <>
@@ -118,12 +118,6 @@ namespace alg {
 	vec3 sqrt<vec3>(vec3);
 
     template <>
-	vec3 pow<vec3>(vec3, vec3);
-
-    template <>
-	vec3 pow<vec3>(vec3, float);
-
-    template <>
 	vec3 fract<vec3>(vec3);
 
     template <>
@@ -141,30 +135,15 @@ namespace alg {
 	vec3 min<vec3>(vec3, vec3);
 
     template <>
-	vec3 min<vec3>(vec3, float);
-
-    template <>
 	vec3 max<vec3>(vec3, vec3);
 
     template <>
-	vec3 max<vec3>(vec3, float);
-
-    template <>
 	vec3 clamp<vec3>(vec3, vec3, vec3);
-
-    template <>
-	vec3 clamp<vec3>(vec3, float, float);
 
     /* Interpolation */
 
     template <>
 	vec3 lerp<vec3>(vec3, vec3, float);
-
-    template <>
-	vec3 step<vec3>(vec3, vec3);
-
-    template <>
-	vec3 smoothstep<vec3>(vec3, vec3, vec3);
 
     /* Geometric operations */
     
@@ -186,6 +165,37 @@ namespace alg {
 #  include "utils.hpp"
 
 namespace alg {
+
+    /* Properties */
+
+    template <>
+	vec3 init<vec3>(float x) {
+        vec3 v;
+        v.x = x;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        return (v);
+	}
+
+
+    template <>
+	vec3 init<vec3>(float x, float y) {
+        vec3 v;
+        v.x = x;
+        v.y = y;
+        v.z = 0.0f;
+        return (v);
+	}
+
+
+    template <>
+	vec3 init<vec3>(float x, float y, float z) {
+        vec3 v;
+        v.x = x;
+        v.y = y;
+        v.z = z;
+        return (v);
+	}
 
     /* Math operations */
 
@@ -389,37 +399,6 @@ namespace alg {
         return (a);
     }
 
-    /* Properties */
-
-    template <>
-	vec3 init<vec3>(float x) {
-        vec3 v;
-        v.x = x;
-        v.y = 0.0f;
-        v.z = 0.0f;
-        return (v);
-	}
-
-
-    template <>
-	vec3 init<vec3>(float x, float y) {
-        vec3 v;
-        v.x = x;
-        v.y = y;
-        v.z = 0.0f;
-        return (v);
-	}
-
-
-    template <>
-	vec3 init<vec3>(float x, float y, float z) {
-        vec3 v;
-        v.x = x;
-        v.y = y;
-        v.z = z;
-        return (v);
-	}
-
     /* Distance operations */
 
     template <>
@@ -521,26 +500,6 @@ namespace alg {
 
 
     template <>
-	vec3 pow<vec3>(vec3 a, vec3 b) {
-        vec3 v = alg::init<vec3>(
-            powf(a.x, b.x),
-            powf(a.y, b.y),
-            powf(a.z, b.z)
-        ); return (v);
-	}
-
-
-    template <>
-	vec3 pow<vec3>(vec3 a, float s) {
-        vec3 v = alg::init<vec3>(
-            powf(a.x, s),
-            powf(a.y, s),
-            powf(a.z, s)
-        ); return (v);
-	}
-
-
-    template <>
 	vec3 fract<vec3>(vec3 a) {
         vec3 v = alg::init<vec3>(
             fract(a.x),
@@ -592,31 +551,11 @@ namespace alg {
 
 
     template <>
-    vec3 min<vec3>(vec3 a, float s) {
-        vec3 v = alg::init<vec3>(
-            min(a.x, s),
-            min(a.y, s),
-            min(a.z, s)
-        ); return (v);
-    }
-
-
-    template <>
     vec3 max<vec3>(vec3 a, vec3 b) {
         vec3 v = alg::init<vec3>(
             max(a.x, b.x),
             max(a.y, b.y),
             max(a.z, b.z)
-        ); return (v);
-    }
-
-
-    template <>
-    vec3 max<vec3>(vec3 a, float s) {
-        vec3 v = alg::init<vec3>(
-            max(a.x, s),
-            max(a.y, s),
-            max(a.z, s)
         ); return (v);
     }
 
@@ -630,16 +569,6 @@ namespace alg {
         ); return (v);
     }
 
-
-    template <>
-    vec3 clamp<vec3>(vec3 a, float lo, float hi) {
-        vec3 v = alg::init<vec3>(
-            clamp(a.x, lo, hi),
-            clamp(a.y, lo, hi),
-            clamp(a.z, lo, hi)
-        ); return (v);
-    }
-
     /* Interpolation */
 
     template <>
@@ -648,26 +577,6 @@ namespace alg {
             lerp(a.x, b.x, t),
             lerp(a.y, b.y, t),
             lerp(a.z, b.z, t)
-        ); return (v);
-    }
-
-
-    template <>
-    vec3 step<vec3>(vec3 a, vec3 x) {
-        vec3 v = alg::init<vec3>(
-            step(a.x, x.x),
-            step(a.y, x.y),
-            step(a.z, x.z)
-        ); return (v);
-    }
-
-
-    template <>
-    vec3 smoothstep<vec3>(vec3 e0, vec3 e1, vec3 x) {
-        vec3 v = alg::init<vec3>(
-            smoothstep(e0.x, e1.x, x.x),
-            smoothstep(e0.y, e1.y, x.y),
-            smoothstep(e0.z, e1.z, x.z)
         ); return (v);
     }
 
