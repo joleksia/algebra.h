@@ -230,16 +230,16 @@ vec3 alg_vec3mulm(vec3 a, mat3 m) {
 /* Boolean expressions */
 
 bool alg_vec3eq(vec3 a, vec3 b) {
-    return (a.x == b.x &&
-            a.y == b.y &&
-            a.z == b.z);
+    return (fabsf(a.x - b.x) < 1e-6f &&
+            fabsf(a.y - b.y) < 1e-6f &&
+            fabsf(a.z - b.z) < 1e-6f);
 }
 
 
 bool alg_vec3ne(vec3 a, vec3 b) {
-    return (a.x != b.x ||
-            a.y != b.y ||
-            a.z != b.z);
+    return (fabsf(a.x - b.x) > 1e-6f ||
+            fabsf(a.y - b.y) > 1e-6f ||
+            fabsf(a.z - b.z) > 1e-6f);
 }
 
 
