@@ -10,8 +10,6 @@
 
 vec3 alg_vec3(float, float, float);
 
-vec3 alg_vec3init(float, float, float);
-
 /* Math operations */
 
 vec3 alg_vec3add(vec3, vec3);
@@ -22,13 +20,17 @@ vec3 alg_vec3mul(vec3, vec3);
 
 vec3 alg_vec3div(vec3, vec3);
 
-vec3 alg_vec3addf(vec3, float);
+vec3 alg_vec3mod(vec3, vec3);
 
-vec3 alg_vec3subf(vec3, float);
+vec3 alg_vec3adds(vec3, float);
 
-vec3 alg_vec3mulf(vec3, float);
+vec3 alg_vec3subs(vec3, float);
 
-vec3 alg_vec3divf(vec3, float);
+vec3 alg_vec3muls(vec3, float);
+
+vec3 alg_vec3divs(vec3, float);
+
+vec3 alg_vec3mods(vec3, float);
 
 vec3 alg_vec3mulm(vec3, mat3);
 
@@ -81,10 +83,6 @@ vec3 alg_vec3floor(vec3);
 vec3 alg_vec3ceil(vec3);
 
 vec3 alg_vec3round(vec3);
-
-vec3 alg_vec3mod(vec3, vec3);
-
-vec3 alg_vec3modf(vec3, float);
 
 /* Constraints */
 
@@ -187,38 +185,56 @@ vec3 alg_vec3div(vec3 a, vec3 b) {
 }
 
 
-vec3 alg_vec3addf(vec3 a, float f) {
+vec3 alg_vec3mod(vec3 a, vec3 b) {
     vec3 v = alg_vec3(
-        a.x + f,
-        a.y + f,
-        a.z + f
+        a.x - b.x * floorf(a.x / b.x),
+        a.y - b.y * floorf(a.y / b.y),
+        a.z - b.z * floorf(a.z / b.z)
     ); return (v);
 }
 
 
-vec3 alg_vec3subf(vec3 a, float f) {
+vec3 alg_vec3adds(vec3 a, float s) {
     vec3 v = alg_vec3(
-        a.x - f,
-        a.y - f,
-        a.z - f
+        a.x + s,
+        a.y + s,
+        a.z + s
     ); return (v);
 }
 
 
-vec3 alg_vec3mulf(vec3 a, float f) {
+vec3 alg_vec3subs(vec3 a, float s) {
     vec3 v = alg_vec3(
-        a.x * f,
-        a.y * f,
-        a.z * f
+        a.x - s,
+        a.y - s,
+        a.z - s
     ); return (v);
 }
 
 
-vec3 alg_vec3divf(vec3 a, float f) {
+vec3 alg_vec3muls(vec3 a, float s) {
     vec3 v = alg_vec3(
-        f != 0.0f ? a.x / f : 0.0f,
-        f != 0.0f ? a.y / f : 0.0f,
-        f != 0.0f ? a.z / f : 0.0f
+        a.x * s,
+        a.y * s,
+        a.z * s
+    ); return (v);
+}
+
+
+vec3 alg_vec3divs(vec3 a, float s) {
+    vec3 v = alg_vec3(
+        s != 0.0f ? a.x / s : 0.0f,
+        s != 0.0f ? a.y / s : 0.0f,
+        s != 0.0f ? a.z / s : 0.0f
+    ); return (v);
+}
+
+
+vec3 alg_vec3mods(vec3 a, float s) {
+    vec3 v = alg_vec3(
+        a.x - s * floorf(a.x / s),
+        a.y - s * floorf(a.y / s),
+        a.z - s * floorf(a.z / s)
     ); return (v);
 }
 
@@ -404,24 +420,6 @@ vec3 alg_vec3round(vec3 a) {
         roundf(a.x),
         roundf(a.y),
         roundf(a.z)
-    ); return (v);
-}
-
-
-vec3 alg_vec3mod(vec3 a, vec3 b) {
-    vec3 v = alg_vec3(
-        a.x - b.x * floorf(a.x / b.x),
-        a.y - b.y * floorf(a.y / b.y),
-        a.z - b.z * floorf(a.z / b.z)
-    ); return (v);
-}
-
-
-vec3 alg_vec3modf(vec3 a, float f) {
-    vec3 v = alg_vec3(
-        a.x - f * floorf(a.x / f),
-        a.y - f * floorf(a.y / f),
-        a.z - f * floorf(a.z / f)
     ); return (v);
 }
 

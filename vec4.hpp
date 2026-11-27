@@ -4,6 +4,8 @@
 # include "./algebra-fwd.hpp"
 # include "./type/vec4.hpp"
 # include "./type/mat4.hpp"
+#
+# define alg_vec4_ptr(v) ((float *) &v.x)
 
 namespace alg {
 
@@ -16,6 +18,8 @@ namespace alg {
     inline vec4 operator * (vec4, vec4);
 
     inline vec4 operator / (vec4, vec4);
+    
+    inline vec4 operator % (vec4, vec4);
 
     inline vec4 operator + (vec4, float);
 
@@ -24,6 +28,8 @@ namespace alg {
     inline vec4 operator * (vec4, float);
 
     inline vec4 operator / (vec4, float);
+    
+    inline vec4 operator % (vec4, float);
 
     inline vec4 operator * (vec4, mat4);
 
@@ -50,6 +56,8 @@ namespace alg {
     inline vec4 &operator *= (vec4 &, vec4);
 
     inline vec4 &operator /= (vec4 &, vec4);
+    
+    inline vec4 &operator %= (vec4 &, vec4);
 
     inline vec4 &operator += (vec4 &, float);
 
@@ -58,6 +66,8 @@ namespace alg {
     inline vec4 &operator *= (vec4 &, float);
 
     inline vec4 &operator /= (vec4 &, float);
+    
+    inline vec4 &operator %= (vec4 &, float);
 
     /* Properties */
 
@@ -111,6 +121,9 @@ namespace alg {
     vec4 sqrt<vec4>(vec4);
 
     template <>
+    vec4 pow<vec4>(vec4, vec4);
+
+    template <>
     vec4 pow<vec4>(vec4, float);
 
     template <>
@@ -131,19 +144,19 @@ namespace alg {
     vec4 min<vec4>(vec4, vec4);
 
     template <>
-    vec4 minf<vec4>(vec4, float);
+    vec4 min<vec4>(vec4, float);
 
     template <>
     vec4 max<vec4>(vec4, vec4);
 
     template <>
-    vec4 maxf<vec4>(vec4, float);
+    vec4 max<vec4>(vec4, float);
 
     template <>
     vec4 clamp<vec4>(vec4, vec4, vec4);
 
     template <>
-    vec4 clampf<vec4>(vec4, float, float);
+    vec4 clamp<vec4>(vec4, float, float);
 
     /* Interpolation */
 
@@ -159,19 +172,7 @@ namespace alg {
     /* Geometric operations */
 
     template <>
-    vec4 perp<vec4>(vec4);
-
-    template <>
-    vec4 reflect<vec4>(vec4, vec4);
-
-    template <>
-    vec4 refract<vec4>(vec4, vec4, float);
-
-    template <>
     float angle<vec4>(vec4, vec4);
-    
-    template <>
-    vec4 rotate<vec4>(vec4, vec4, float);
 
 };
 
@@ -625,7 +626,7 @@ namespace alg {
 
 
     template <>
-    vec4 minf<vec4>(vec4 a, float f) {
+    vec4 min<vec4>(vec4 a, float f) {
         vec4 v = alg::init<vec4>(
             min(a.x, f),
             min(a.y, f),
@@ -647,7 +648,7 @@ namespace alg {
 
 
     template <>
-    vec4 maxf<vec4>(vec4 a, float f) {
+    vec4 max<vec4>(vec4 a, float f) {
         vec4 v = alg::init<vec4>(
             max(a.x, f),
             max(a.y, f),
@@ -669,7 +670,7 @@ namespace alg {
 
 
     template <>
-    vec4 clampf<vec4>(vec4 a, float lo, float hi) {
+    vec4 clamp<vec4>(vec4 a, float lo, float hi) {
         vec4 v = alg::init<vec4>(
             clamp(a.x, lo, hi),
             clamp(a.y, lo, hi),
@@ -713,34 +714,11 @@ namespace alg {
     }
 
     /* Geometric operations */
-
+    
     template <>
-    vec4 reflect<vec4>(vec4 a, vec4 n) {
-        float d = alg::dot<vec4>(a, n);
-        vec4  v = alg::init<vec4>(
-            a.x - 2.0f * d * n.x,
-            a.y - 2.0f * d * n.y,
-            a.z - 2.0f * d * n.z,
-            a.w - 2.0f * d * n.w
-        ); return (v);
-    }
-
-
-    template <>
-    vec4 refract<vec4>(vec4 a, vec4 n, float eta) {
-        float d0 = alg::dot<vec4>(a, n);
-        float d1 = 1.0f - eta * eta * (1.0 - d0 * d0);
-        vec4  v = alg::init<vec4>(0.0);
-        if (d1 >= 0) {
-            d1 = sqrtf(d1);
-            v.x = eta * a.x - (eta * d0 + d1) * n.x;
-            v.y = eta * a.y - (eta * d0 + d1) * n.y;
-            v.z = eta * a.z - (eta * d0 + d1) * n.z;
-            v.w = eta * a.w - (eta * d0 + d1) * n.w;
-        }
-
-        return (v);
-    }
+	float angle<vec4>(vec4 a, vec4 b) {
+        return (atan2f(alg::ln<vec4>(alg::cross<vec4>(a, b)), alg::dot<vec4>(a, b)));
+	}
 
 };
 

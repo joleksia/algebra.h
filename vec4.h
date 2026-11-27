@@ -3,12 +3,12 @@
 #
 # include "./type/vec4.h"
 # include "./type/mat4.h"
+#
+# define alg_vec4_ptr(v) ((float *) &v.x)
 
 /* Properties */
 
 vec4 alg_vec4(float, float, float, float);
-
-vec4 alg_vec4init(float, float, float, float);
 
 /* Math operations */
 
@@ -20,15 +20,19 @@ vec4 alg_vec4mul(vec4, vec4);
 
 vec4 alg_vec4div(vec4, vec4);
 
-vec4 alg_vec4addf(vec4, float);
+vec4 alg_vec4adds(vec4, float);
 
-vec4 alg_vec4subf(vec4, float);
+vec4 alg_vec4subs(vec4, float);
 
-vec4 alg_vec4mulf(vec4, float);
+vec4 alg_vec4muls(vec4, float);
 
-vec4 alg_vec4divf(vec4, float);
+vec4 alg_vec4divs(vec4, float);
 
 vec4 alg_vec4mulm(vec4, mat4);
+
+vec4 alg_vec4mod(vec4, vec4);
+
+vec4 alg_vec4modf(vec4, float);
 
 /* Boolean expressions */
 
@@ -70,7 +74,9 @@ vec4 alg_vec4sign(vec4);
 
 vec4 alg_vec4sqrt(vec4);
 
-vec4 alg_vec4pow(vec4, float);
+vec4 alg_vec4pow(vec4, vec4);
+
+vec4 alg_vec4pows(vec4, float);
 
 vec4 alg_vec4fract(vec4);
 
@@ -79,10 +85,6 @@ vec4 alg_vec4floor(vec4);
 vec4 alg_vec4ceil(vec4);
 
 vec4 alg_vec4round(vec4);
-
-vec4 alg_vec4mod(vec4, vec4);
-
-vec4 alg_vec4modf(vec4, float);
 
 /* Constraints */
 
@@ -108,16 +110,6 @@ vec4 alg_vec4smoothstep(vec4, vec4, vec4);
 
 /* Geometric operations */
 
-vec4 alg_vec4reflect(vec4, vec4);
-
-vec4 alg_vec4refract(vec4, vec4, float);
-
-vec4 alg_vec4project(vec4, vec4);
-
-vec4 alg_vec4reject(vec4, vec4);
-
-vec4 alg_vec4rotate(vec4, vec4, float);
-
 float alg_vec4angle(vec4, vec4);
 
 #endif /* _vec4_h_ */
@@ -132,15 +124,6 @@ float alg_vec4angle(vec4, vec4);
 /* Properties */
 
 vec4 alg_vec4(float x, float y, float z, float w) {
-    vec4 v;
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    v.w = w;
-    return (v);
-}
-
-vec4 alg_vec4init(float x, float y, float z, float w) {
     vec4 v;
     v.x = x;
     v.y = y;
@@ -191,42 +174,42 @@ vec4 alg_vec4div(vec4 a, vec4 b) {
 }
 
 
-vec4 alg_vec4addf(vec4 a, float f) {
+vec4 alg_vec4adds(vec4 a, float s) {
     vec4 v = alg_vec4(
-        a.x + f,
-        a.y + f,
-        a.z + f,
-        a.w + f
+        a.x + s,
+        a.y + s,
+        a.z + s,
+        a.w + s
     ); return (v);
 }
 
 
-vec4 alg_vec4subf(vec4 a, float f) {
+vec4 alg_vec4subf(vec4 a, float s) {
     vec4 v = alg_vec4(
-        a.x - f,
-        a.y - f,
-        a.z - f,
-        a.w - f
+        a.x - s,
+        a.y - s,
+        a.z - s,
+        a.w - s
     ); return (v);
 }
 
 
-vec4 alg_vec4mulf(vec4 a, float f) {
+vec4 alg_vec4mulf(vec4 a, float s) {
     vec4 v = alg_vec4(
-        a.x * f,
-        a.y * f,
-        a.z * f,
-        a.w * f
+        a.x * s,
+        a.y * s,
+        a.z * s,
+        a.w * s
     ); return (v);
 }
 
 
-vec4 alg_vec4divf(vec4 a, float f) {
+vec4 alg_vec4divf(vec4 a, float s) {
     vec4 v = alg_vec4(
-        f != 0.0f ? a.x / f : 0.0f,
-        f != 0.0f ? a.y / f : 0.0f,
-        f != 0.0f ? a.z / f : 0.0f,
-        f != 0.0f ? a.w / f : 0.0f
+        s != 0.0f ? a.x / s : 0.0f,
+        s != 0.0f ? a.y / s : 0.0f,
+        s != 0.0f ? a.z / s : 0.0f,
+        s != 0.0f ? a.w / s : 0.0f
     ); return (v);
 }
 
@@ -237,6 +220,26 @@ vec4 alg_vec4mulm(vec4 a, mat4 m) {
         m.m01 * a.x + m.m11 * a.y + m.m21 * a.z + m.m31 * a.w,
         m.m02 * a.x + m.m12 * a.y + m.m22 * a.z + m.m32 * a.w,
         m.m03 * a.x + m.m13 * a.y + m.m23 * a.z + m.m33 * a.w
+    ); return (v);
+}
+
+
+vec4 alg_vec4mod(vec4 a, vec4 b) {
+    vec4 v = alg_vec4(
+        a.x - b.x * floorf(a.x / b.x),
+        a.y - b.y * floorf(a.y / b.y),
+        a.z - b.z * floorf(a.z / b.z),
+        a.w - b.w * floorf(a.w / b.w)
+    ); return (v);
+}
+
+
+vec4 alg_vec4mods(vec4 a, float s) {
+    vec4 v = alg_vec4(
+        a.x - f * floorf(a.x / s),
+        a.y - f * floorf(a.y / s),
+        a.z - f * floorf(a.z / s),
+        a.w - f * floorf(a.w / s)
     ); return (v);
 }
 
@@ -383,12 +386,22 @@ vec4 alg_vec4sqrt(vec4 a) {
 }
 
 
-vec4 alg_vec4pow(vec4 a, float f) {
+vec4 alg_vec4pow(vec4 a, vec4 b) {
     vec4 v = alg_vec4(
-        powf(a.x, f),
-        powf(a.y, f),
-        powf(a.z, f),
-        powf(a.w, f)
+        powf(a.x, b.x),
+        powf(a.y, b.y),
+        powf(a.z, b.z),
+        powf(a.w, b.w)
+    ); return (v);
+}
+
+
+vec4 alg_vec4pows(vec4 a, float s) {
+    vec4 v = alg_vec4(
+        powf(a.x, s),
+        powf(a.y, s),
+        powf(a.z, s),
+        powf(a.w, s)
     ); return (v);
 }
 
@@ -429,26 +442,6 @@ vec4 alg_vec4round(vec4 a) {
         roundf(a.y),
         roundf(a.z),
         roundf(a.w)
-    ); return (v);
-}
-
-
-vec4 alg_vec4mod(vec4 a, vec4 b) {
-    vec4 v = alg_vec4(
-        a.x - b.x * floorf(a.x / b.x),
-        a.y - b.y * floorf(a.y / b.y),
-        a.z - b.z * floorf(a.z / b.z),
-        a.w - b.w * floorf(a.w / b.w)
-    ); return (v);
-}
-
-
-vec4 alg_vec4modf(vec4 a, float f) {
-    vec4 v = alg_vec4(
-        a.x - f * floorf(a.x / f),
-        a.y - f * floorf(a.y / f),
-        a.z - f * floorf(a.z / f),
-        a.w - f * floorf(a.w / f)
     ); return (v);
 }
 
@@ -546,30 +539,8 @@ vec4 alg_vec4smoothstep(vec4 e0, vec4 e1, vec4 x) {
 
 /* Geometric operations */
 
-vec4 alg_vec4reflect(vec4 a, vec4 n) {
-    float d = alg_vec4dot(a, n);
-    vec4  v = alg_vec4(
-        a.x - 2.0f * d * n.x,
-        a.y - 2.0f * d * n.y,
-        a.z - 2.0f * d * n.z,
-        a.w - 2.0f * d * n.w
-    ); return (v);
-}
-
-
-vec4 alg_vec4refract(vec4 a, vec4 n, float eta) {
-    float d0 = alg_vec4dot(a, n);
-    float d1 = 1.0f - eta * eta * (1.0 - d0 * d0);
-    vec4  v = alg_vec4(0.0, 0.0, 0.0, 0.0);
-    if (d1 >= 0) {
-        d1 = sqrtf(d1);
-        v.x = eta * a.x - (eta * d0 + d1) * n.x;
-        v.y = eta * a.y - (eta * d0 + d1) * n.y;
-        v.z = eta * a.z - (eta * d0 + d1) * n.z;
-        v.w = eta * a.w - (eta * d0 + d1) * n.w;
-    }
-
-    return (v);
+float alg_vec4angle(vec4 a, vec4 b) {
+    return (atan2f(alg_vec4ln(alg_vec4cross(a, b)), alg_vec4dot(a, b)));
 }
 
 # endif /* _vec4_impl_h_ */

@@ -18,6 +18,8 @@ namespace alg {
     inline vec3 operator * (vec3, vec3);
 
     inline vec3 operator / (vec3, vec3);
+    
+    inline vec3 operator % (vec3, vec3);
 
     inline vec3 operator + (vec3, float);
 
@@ -26,6 +28,8 @@ namespace alg {
     inline vec3 operator * (vec3, float);
 
     inline vec3 operator / (vec3, float);
+    
+    inline vec3 operator % (vec3, float);
 
     inline vec3 operator * (vec3, mat3);
 
@@ -52,6 +56,8 @@ namespace alg {
     inline vec3 &operator *= (vec3 &, vec3);
 
     inline vec3 &operator /= (vec3 &, vec3);
+    
+    inline vec3 &operator %= (vec3 &, vec3);
 
     inline vec3 &operator += (vec3 &, float);
 
@@ -60,6 +66,8 @@ namespace alg {
     inline vec3 &operator *= (vec3 &, float);
 
     inline vec3 &operator /= (vec3 &, float);
+    
+    inline vec3 &operator %= (vec3 &, float);
 
     /* Properties */
 
@@ -108,6 +116,9 @@ namespace alg {
 
     template <>
 	vec3 sqrt<vec3>(vec3);
+
+    template <>
+	vec3 pow<vec3>(vec3, vec3);
 
     template <>
 	vec3 pow<vec3>(vec3, float);
@@ -223,47 +234,47 @@ namespace alg {
     }
 
 
-    inline vec3 operator + (vec3 a, float f) {
+    inline vec3 operator + (vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            a.x + f,
-            a.y + f,
-            a.z + f
+            a.x + s,
+            a.y + s,
+            a.z + s
         ); return (v);
     }
 
 
-    inline vec3 operator - (vec3 a, float f) {
+    inline vec3 operator - (vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            a.x - f,
-            a.y - f,
-            a.z - f
+            a.x - s,
+            a.y - s,
+            a.z - s
         ); return (v);
     }
 
 
-    inline vec3 operator * (vec3 a, float f) {
+    inline vec3 operator * (vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            a.x * f,
-            a.y * f,
-            a.z * f
+            a.x * s,
+            a.y * s,
+            a.z * s
         ); return (v);
     }
 
 
-    inline vec3 operator / (vec3 a, float f) {
+    inline vec3 operator / (vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            f != 0.0f ? a.x / f : 0.0f,
-            f != 0.0f ? a.y / f : 0.0f,
-            f != 0.0f ? a.z / f : 0.0f
+            s != 0.0f ? a.x / s : 0.0f,
+            s != 0.0f ? a.y / s : 0.0f,
+            s != 0.0f ? a.z / s : 0.0f
         ); return (v);
     }
 
 
-    inline vec3 operator % (vec3 a, float f) {
+    inline vec3 operator % (vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            a.x - f * floorf(a.x / f),
-            a.y - f * floorf(a.y / f),
-            a.z - f * floorf(a.z / f)
+            a.x - s * floorf(a.x / s),
+            a.y - s * floorf(a.y / s),
+            a.z - s * floorf(a.z / s)
         ); return (v);
     }
 
@@ -349,32 +360,32 @@ namespace alg {
     }
 
 
-    inline vec3 &operator += (vec3 &a, float f) {
-        a = a + f;
+    inline vec3 &operator += (vec3 &a, float s) {
+        a = a + s;
         return (a);
     }
 
 
-    inline vec3 &operator -= (vec3 &a, float f) {
-        a = a - f;
+    inline vec3 &operator -= (vec3 &a, float s) {
+        a = a - s;
         return (a);
     }
 
 
-    inline vec3 &operator *= (vec3 &a, float f) {
-        a = a * f;
+    inline vec3 &operator *= (vec3 &a, float s) {
+        a = a * s;
         return (a);
     }
 
 
-    inline vec3 &operator /= (vec3 &a, float f) {
-        a = a / f;
+    inline vec3 &operator /= (vec3 &a, float s) {
+        a = a / s;
         return (a);
     }
 
 
-    inline vec3 &operator %= (vec3 &a, float f) {
-        a = a % f;
+    inline vec3 &operator %= (vec3 &a, float s) {
+        a = a % s;
         return (a);
     }
 
@@ -510,11 +521,21 @@ namespace alg {
 
 
     template <>
-	vec3 pow<vec3>(vec3 a, float f) {
+	vec3 pow<vec3>(vec3 a, vec3 b) {
         vec3 v = alg::init<vec3>(
-            powf(a.x, f),
-            powf(a.y, f),
-            powf(a.z, f)
+            powf(a.x, b.x),
+            powf(a.y, b.y),
+            powf(a.z, b.z)
+        ); return (v);
+	}
+
+
+    template <>
+	vec3 pow<vec3>(vec3 a, float s) {
+        vec3 v = alg::init<vec3>(
+            powf(a.x, s),
+            powf(a.y, s),
+            powf(a.z, s)
         ); return (v);
 	}
 
@@ -571,11 +592,11 @@ namespace alg {
 
 
     template <>
-    vec3 min<vec3>(vec3 a, float f) {
+    vec3 min<vec3>(vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            min(a.x, f),
-            min(a.y, f),
-            min(a.z, f)
+            min(a.x, s),
+            min(a.y, s),
+            min(a.z, s)
         ); return (v);
     }
 
@@ -591,11 +612,11 @@ namespace alg {
 
 
     template <>
-    vec3 max<vec3>(vec3 a, float f) {
+    vec3 max<vec3>(vec3 a, float s) {
         vec3 v = alg::init<vec3>(
-            max(a.x, f),
-            max(a.y, f),
-            max(a.z, f)
+            max(a.x, s),
+            max(a.y, s),
+            max(a.z, s)
         ); return (v);
     }
 
@@ -678,8 +699,7 @@ namespace alg {
 
     template <>
     float angle<vec3>(vec3 a, vec3 b) {
-        vec3 cross = alg::cross<vec3>(a, b);
-        return (atan2(alg::ln<vec3>(cross), alg::dot<vec3>(a, b)));
+        return (atan2f(alg::ln<vec3>(alg::cross<vec3>(a, b)), alg::dot<vec3>(a, b)));
     }
 
 };

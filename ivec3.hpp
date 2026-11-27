@@ -18,6 +18,8 @@ namespace alg {
     inline ivec3 operator * (ivec3, ivec3);
 
     inline ivec3 operator / (ivec3, ivec3);
+    
+    inline ivec3 operator % (ivec3, ivec3);
 
     inline ivec3 operator + (ivec3, int);
 
@@ -26,6 +28,8 @@ namespace alg {
     inline ivec3 operator * (ivec3, int);
 
     inline ivec3 operator / (ivec3, int);
+    
+    inline ivec3 operator % (ivec3, int);
 
     inline ivec3 operator * (ivec3, mat3);
 
@@ -52,6 +56,8 @@ namespace alg {
     inline ivec3 &operator *= (ivec3 &, ivec3);
 
     inline ivec3 &operator /= (ivec3 &, ivec3);
+    
+    inline ivec3 &operator %= (ivec3 &, ivec3);
 
     inline ivec3 &operator += (ivec3 &, int);
 
@@ -60,6 +66,8 @@ namespace alg {
     inline ivec3 &operator *= (ivec3 &, int);
 
     inline ivec3 &operator /= (ivec3 &, int);
+    
+    inline ivec3 &operator %= (ivec3 &, int);
 
     /* Properties */
 
@@ -110,19 +118,10 @@ namespace alg {
 	ivec3 sqrt<ivec3>(ivec3);
 
     template <>
+	ivec3 pow<ivec3>(ivec3, ivec3);
+
+    template <>
 	ivec3 pow<ivec3>(ivec3, int);
-
-    template <>
-	ivec3 fract<ivec3>(ivec3);
-
-    template <>
-	ivec3 floor<ivec3>(ivec3);
-
-    template <>
-	ivec3 ceil<ivec3>(ivec3);
-
-    template <>
-	ivec3 round<ivec3>(ivec3);
 
     /* Constraints */
 
@@ -213,9 +212,9 @@ namespace alg {
 
     inline ivec3 operator % (ivec3 a, ivec3 b) {
         ivec3 v = alg::init<ivec3>(
-            a.x - b.x * floorf(a.x / b.x),
-            a.y - b.y * floorf(a.y / b.y),
-            a.z - b.z * floorf(a.z / b.z)
+            a.x % b.x,
+            a.y % b.y,
+            a.z % b.z
         ); return (v);
     }
 
@@ -611,8 +610,7 @@ namespace alg {
 
     template <>
     float angle<ivec3>(ivec3 a, ivec3 b) {
-        ivec3 cross = alg::cross<ivec3>(a, b);
-        return (atan2f(alg::ln<ivec3>(cross), alg::dot<ivec3>(a, b)));
+        return (atan2f(alg::ln<ivec3>(alg::cross<ivec3>(a, b)), alg::dot<ivec3>(a, b)));
     }
 
 };

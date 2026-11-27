@@ -11,8 +11,6 @@
 
 vec2 alg_vec2(float, float);
 
-vec2 alg_vec2init(float, float);
-
 /* Math operations */
 
 vec2 alg_vec2add(vec2, vec2);

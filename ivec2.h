@@ -11,8 +11,6 @@
 
 ivec2 alg_ivec2(int, int);
 
-ivec2 alg_ivec2init(int, int);
-
 /* Math operations */
 
 ivec2 alg_ivec2add(ivec2, ivec2);
