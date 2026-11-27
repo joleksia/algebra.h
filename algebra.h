@@ -20,6 +20,9 @@
 # include "./type/vec4.h"
 # include "./vec4.h"
 #
+# include "./type/ivec4.h"
+# include "./ivec4.h"
+#
 # include "./type/mat2.h"
 # include "./mat2.h"
 #

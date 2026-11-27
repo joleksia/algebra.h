@@ -70,6 +70,9 @@ namespace alg {
 	T sqrt(T);
 
     template <typename T>
+	T pow(T, T);
+
+    template <typename T>
 	T pow(T, float);
 
     template <typename T>

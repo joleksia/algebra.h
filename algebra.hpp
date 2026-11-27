@@ -20,6 +20,9 @@
 # include "./type/vec4.hpp"
 # include "./vec4.hpp"
 #
+# include "./type/ivec4.hpp"
+# include "./ivec4.hpp"
+#
 # include "./type/mat2.hpp"
 # include "./mat2.hpp"
 #
