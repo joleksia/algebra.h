@@ -287,7 +287,8 @@ namespace alg {
 
 
     inline bool operator != (vec2 a, vec2 b) {
-        return (!(a == b));
+        return (fabsf(a.x - b.x) > 1e-6f ||
+                fabsf(a.y - b.y) > 1e-6f);
     }
 
 
