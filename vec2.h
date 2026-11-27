@@ -4,6 +4,8 @@
 # include <stdbool.h>
 # include "./type/vec2.h"
 # include "./type/mat2.h"
+#
+# define alg_vec2_ptr(v) ((float *) &v.x)
 
 /* Properties */
 
@@ -61,6 +63,8 @@ float alg_vec2dot(vec2, vec2);
 
 float alg_vec2det(vec2, vec2);
 
+float alg_vec2cross(vec2, vec2);
+
 vec2 alg_vec2norm(vec2);
 
 vec2 alg_vec2neg(vec2);
@@ -71,7 +75,9 @@ vec2 alg_vec2sign(vec2);
 
 vec2 alg_vec2sqrt(vec2);
 
-vec2 alg_vec2pow(vec2, float);
+vec2 alg_vec2pow(vec2, vec2);
+
+vec2 alg_vec2powf(vec2, float);
 
 vec2 alg_vec2fract(vec2);
 
@@ -220,14 +226,14 @@ vec2 alg_vec2mulm(vec2 a, mat2 m) {
 /* Boolean expressions */
 
 bool alg_vec2eq(vec2 a, vec2 b) {
-    return (fabsf(a.x - b.x) < 1e-6f &&
-            fabsf(a.y - b.y) < 1e-6f);
+    return (alg_absf(a.x - b.x) < 1e-6f &&
+            alg_absf(a.y - b.y) < 1e-6f);
 }
 
 
 bool alg_vec2ne(vec2 a, vec2 b) {
-    return (fabsf(a.x - b.x) > 1e-6f ||
-            fabsf(a.y - b.y) > 1e-6f);
+    return (alg_absf(a.x - b.x) > 1e-6f ||
+            alg_absf(a.y - b.y) > 1e-6f);
 }
 
 
@@ -289,6 +295,11 @@ float alg_vec2det(vec2 a, vec2 b) {
 }
 
 
+float alg_vec2cross(vec2 a, vec2 b) {
+    return (a.x * b.y - a.y * b.x);
+}
+
+
 vec2 alg_vec2norm(vec2 a) {
     float ln = sqrtf(a.x * a.x + a.y * a.y);
     if (ln != 0.0f) {
@@ -307,8 +318,8 @@ vec2 alg_vec2neg(vec2 a) {
 
 vec2 alg_vec2abs(vec2 a) {
     vec2 v = alg_vec2(
-        fabsf(a.x),
-        fabsf(a.y)
+        alg_absf(a.x),
+        alg_absf(a.y)
     ); return (v);
 }
 
@@ -329,7 +340,15 @@ vec2 alg_vec2sqrt(vec2 a) {
 }
 
 
-vec2 alg_vec2pow(vec2 a, float f) {
+vec2 alg_vec2pow(vec2 a, vec2 b) {
+    vec2 v = alg_vec2(
+        powf(a.x, b.x),
+        powf(a.y, b.y)
+    ); return (v);
+}
+
+
+vec2 alg_vec2powf(vec2 a, float f) {
     vec2 v = alg_vec2(
         powf(a.x, f),
         powf(a.y, f)
@@ -388,48 +407,48 @@ vec2 alg_vec2modf(vec2 a, float f) {
 
 vec2 alg_vec2min(vec2 a, vec2 b) {
     vec2 v = alg_vec2(
-        alg_min(a.x, b.x),
-        alg_min(a.y, b.y)
+        alg_minf(a.x, b.x),
+        alg_minf(a.y, b.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2minf(vec2 a, float f) {
     vec2 v = alg_vec2(
-        alg_min(a.x, f),
-        alg_min(a.y, f)
+        alg_minf(a.x, f),
+        alg_minf(a.y, f)
     ); return (v);
 }
 
 
 vec2 alg_vec2max(vec2 a, vec2 b) {
     vec2 v = alg_vec2(
-        alg_max(a.x, b.x),
-        alg_max(a.y, b.y)
+        alg_maxf(a.x, b.x),
+        alg_maxf(a.y, b.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2maxf(vec2 a, float f) {
     vec2 v = alg_vec2(
-        alg_max(a.x, f),
-        alg_max(a.y, f)
+        alg_maxf(a.x, f),
+        alg_maxf(a.y, f)
     ); return (v);
 }
 
 
 vec2 alg_vec2clamp(vec2 a, vec2 lo, vec2 hi) {
     vec2 v = alg_vec2(
-        alg_clamp(a.x, lo.x, hi.x),
-        alg_clamp(a.y, lo.y, hi.y)
+        alg_clampf(a.x, lo.x, hi.x),
+        alg_clampf(a.y, lo.y, hi.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2clampf(vec2 a, float lo, float hi) {
     vec2 v = alg_vec2(
-        alg_clamp(a.x, lo, hi),
-        alg_clamp(a.y, lo, hi)
+        alg_clampf(a.x, lo, hi),
+        alg_clampf(a.y, lo, hi)
     ); return (v);
 }
 
@@ -437,8 +456,8 @@ vec2 alg_vec2clampf(vec2 a, float lo, float hi) {
 
 vec2 alg_vec2lerp(vec2 a, vec2 b, float t) {
     vec2 v = alg_vec2(
-        alg_lerp(a.x, b.x, t),
-        alg_lerp(a.y, b.y, t)
+        alg_lerpf(a.x, b.x, t),
+        alg_lerpf(a.y, b.y, t)
     ); return (v);
 }
 
