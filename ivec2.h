@@ -73,8 +73,6 @@ float alg_ivec2det(ivec2, ivec2);
 
 float alg_ivec2cross(ivec2, ivec2);
 
-ivec2 alg_ivec2norm(ivec2);
-
 ivec2 alg_ivec2neg(ivec2);
 
 ivec2 alg_ivec2abs(ivec2);
@@ -325,16 +323,6 @@ float alg_ivec2det(ivec2 a, ivec2 b) {
 
 float alg_ivec2cross(ivec2 a, ivec2 b) {
     return (a.x * b.y - a.y * b.x);
-}
-
-
-ivec2 alg_ivec2norm(ivec2 a) {
-    float ln = sqrtf(a.x * a.x + a.y * a.y);
-    if (ln != 0) {
-        a.x *= 1 / ln;
-        a.y *= 1 / ln;
-    }
-    return (a);
 }
 
 

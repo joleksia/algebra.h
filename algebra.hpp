@@ -8,6 +8,9 @@
 # include "./type/vec2.hpp"
 # include "./vec2.hpp"
 #
+# include "./type/ivec2.hpp"
+# include "./ivec2.hpp"
+#
 # include "./type/vec3.hpp"
 # include "./vec3.hpp"
 #

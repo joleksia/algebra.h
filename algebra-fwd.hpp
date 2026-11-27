@@ -73,6 +73,9 @@ namespace alg {
 	T pow(T, float);
 
     template <typename T>
+	T pow(T, int);
+
+    template <typename T>
 	T fract(T);
 
     template <typename T>
@@ -88,19 +91,28 @@ namespace alg {
 	T min(T, T);
 
     template <typename T>
-	T minf(T, float);
+	T min(T, float);
+
+    template <typename T>
+	T min(T, int);
 
     template <typename T>
 	T max(T, T);
 
     template <typename T>
-	T maxf(T, float);
+	T max(T, float);
+
+    template <typename T>
+	T max(T, int);
 
     template <typename T>
 	T clamp(T, T, T);
 
     template <typename T>
-	T clampf(T, float, float);
+	T clamp(T, float, float);
+
+    template <typename T>
+	T clamp(T, int, int);
 
     template <typename T>
 	T lerp(T, T, float);

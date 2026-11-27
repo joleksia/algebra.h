@@ -133,19 +133,19 @@ namespace alg {
 	vec2 min<vec2>(vec2, vec2);
 
     template <>
-	vec2 minf<vec2>(vec2, float);
+	vec2 min<vec2>(vec2, float);
 
     template <>
 	vec2 max<vec2>(vec2, vec2);
 
     template <>
-	vec2 maxf<vec2>(vec2, float);
+	vec2 max<vec2>(vec2, float);
 
     template <>
 	vec2 clamp<vec2>(vec2, vec2, vec2);
 
     template <>
-	vec2 clampf<vec2>(vec2, float, float);
+	vec2 clamp<vec2>(vec2, float, float);
 
     /* Interpolation */
 
@@ -535,7 +535,7 @@ namespace alg {
 
 
     template <>
-	vec2 minf<vec2>(vec2 a, float f) {
+	vec2 min<vec2>(vec2 a, float f) {
         vec2 v = alg::init<vec2>(
             min(a.x, f),
             min(a.y, f)
@@ -553,7 +553,7 @@ namespace alg {
 
 
     template <>
-	vec2 maxf<vec2>(vec2 a, float f) {
+	vec2 max<vec2>(vec2 a, float f) {
         vec2 v = alg::init<vec2>(
             max(a.x, f),
             max(a.y, f)
@@ -571,7 +571,7 @@ namespace alg {
 
 
     template <>
-	vec2 clampf<vec2>(vec2 a, float lo, float hi) {
+	vec2 clamp<vec2>(vec2 a, float lo, float hi) {
         vec2 v = alg::init<vec2>(
             clamp(a.x, lo, hi),
             clamp(a.y, lo, hi)
