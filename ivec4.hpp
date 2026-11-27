@@ -9,6 +9,20 @@
 
 namespace alg {
 
+    /* Properties */
+
+    template <>
+    ivec4 init<ivec4>(int);
+
+    template <>
+    ivec4 init<ivec4>(int, int);
+
+    template <>
+    ivec4 init<ivec4>(int, int, int);
+
+    template <>
+    ivec4 init<ivec4>(int, int, int, int);
+
     /* Math operations */
 
     inline ivec4 operator + (ivec4, ivec4);
@@ -69,20 +83,6 @@ namespace alg {
     
     inline ivec4 &operator %= (ivec4 &, int);
 
-    /* Properties */
-
-    template <>
-    ivec4 init<ivec4>(int);
-
-    template <>
-    ivec4 init<ivec4>(int, int);
-
-    template <>
-    ivec4 init<ivec4>(int, int, int);
-
-    template <>
-    ivec4 init<ivec4>(int, int, int, int);
-
     /* Distance operations */
 
     template <>
@@ -120,42 +120,21 @@ namespace alg {
     template <>
     ivec4 sqrt<ivec4>(ivec4);
 
-    template <>
-    ivec4 pow<ivec4>(ivec4, ivec4);
-
-    template <>
-    ivec4 pow<ivec4>(ivec4, int);
-
     /* Constraints */
 
     template <>
     ivec4 min<ivec4>(ivec4, ivec4);
 
     template <>
-    ivec4 min<ivec4>(ivec4, int);
-
-    template <>
     ivec4 max<ivec4>(ivec4, ivec4);
 
     template <>
-    ivec4 max<ivec4>(ivec4, int);
-
-    template <>
     ivec4 clamp<ivec4>(ivec4, ivec4, ivec4);
-
-    template <>
-    ivec4 clamp<ivec4>(ivec4, int, int);
 
     /* Interpolation */
 
     template <>
     ivec4 lerp<ivec4>(ivec4, ivec4, float);
-
-    template <>
-    ivec4 step<ivec4>(ivec4, ivec4);
-
-    template <>
-    ivec4 smoothstep<ivec4>(ivec4, ivec4, ivec4);
 
     /* Geometric operations */
 
@@ -174,6 +153,51 @@ namespace alg {
 #  include "utils.hpp"
 
 namespace alg {
+
+    /* Properties */
+
+    template <>
+    ivec4 init<ivec4>(int x) {
+        ivec4 v;
+        v.x = x;
+        v.y = 0;
+        v.z = 0;
+        v.w = 0;
+        return (v);
+    }
+
+
+    template <>
+    ivec4 init<ivec4>(int x, int y) {
+        ivec4 v;
+        v.x = x;
+        v.y = y;
+        v.z = 0;
+        v.w = 0;
+        return (v);
+    }
+
+
+    template <>
+    ivec4 init<ivec4>(int x, int y, int z) {
+        ivec4 v;
+        v.x = x;
+        v.y = y;
+        v.z = z;
+        v.w = 0;
+        return (v);
+    }
+
+
+    template <>
+    ivec4 init<ivec4>(int x, int y, int z, int w) {
+        ivec4 v;
+        v.x = x;
+        v.y = y;
+        v.z = z;
+        v.w = w;
+        return (v);
+    }
 
     /* Math operations */
 
@@ -227,52 +251,52 @@ namespace alg {
     }
 
 
-    inline ivec4 operator + (ivec4 a, float f) {
+    inline ivec4 operator + (ivec4 a, float s) {
         ivec4 v = alg::init<ivec4>(
-            a.x + f,
-            a.y + f,
-            a.z + f,
-            a.w + f
+            a.x + s,
+            a.y + s,
+            a.z + s,
+            a.w + s
         ); return (v);
     }
 
 
-    inline ivec4 operator - (ivec4 a, float f) {
+    inline ivec4 operator - (ivec4 a, float s) {
         ivec4 v = alg::init<ivec4>(
-            a.x - f,
-            a.y - f,
-            a.z - f,
-            a.w - f
+            a.x - s,
+            a.y - s,
+            a.z - s,
+            a.w - s
         ); return (v);
     }
 
 
-    inline ivec4 operator * (ivec4 a, float f) {
+    inline ivec4 operator * (ivec4 a, float s) {
         ivec4 v = alg::init<ivec4>(
-            a.x * f,
-            a.y * f,
-            a.z * f,
-            a.w * f
+            a.x * s,
+            a.y * s,
+            a.z * s,
+            a.w * s
         ); return (v);
     }
 
 
-    inline ivec4 operator / (ivec4 a, float f) {
+    inline ivec4 operator / (ivec4 a, float s) {
         ivec4 v = alg::init<ivec4>(
-            f != 0 ? a.x / f : 0,
-            f != 0 ? a.y / f : 0,
-            f != 0 ? a.z / f : 0,
-            f != 0 ? a.w / f : 0
+            s != 0 ? a.x / s : 0,
+            s != 0 ? a.y / s : 0,
+            s != 0 ? a.z / s : 0,
+            s != 0 ? a.w / s : 0
         ); return (v);
     }
 
 
-    inline ivec4 operator % (ivec4 a, float f) {
+    inline ivec4 operator % (ivec4 a, float s) {
         ivec4 v = alg::init<ivec4>(
-            a.x - f * floorf(a.x / f),
-            a.y - f * floorf(a.y / f),
-            a.z - f * floorf(a.z / f),
-            a.w - f * floorf(a.w / f)
+            a.x - s * floorf(a.x / s),
+            a.y - s * floorf(a.y / s),
+            a.z - s * floorf(a.z / s),
+            a.w - s * floorf(a.w / s)
         ); return (v);
     }
 
@@ -289,15 +313,18 @@ namespace alg {
     /* Boolean expressions */
 
     inline bool operator == (ivec4 a, ivec4 b) {
-        return (fabsf(a.x - b.x) < 1e-6f &&
-                fabsf(a.y - b.y) < 1e-6f &&
-                fabsf(a.z - b.z) < 1e-6f &&
-                fabsf(a.w - b.w) < 1e-6f);
+        return (a.x == b.x &&
+                a.y == b.y &&
+                a.z == b.z &&
+                a.w == b.w);
     }
 
 
     inline bool operator != (ivec4 a, ivec4 b) {
-        return (!(a == b));
+        return (a.x != b.x ||
+                a.y != b.y ||
+                a.z != b.z ||
+                a.w != b.w);
     }
 
 
@@ -364,91 +391,52 @@ namespace alg {
     }
 
 
-    inline ivec4 &operator += (ivec4 &a, float f) {
-        a = a + f;
+    inline ivec4 &operator += (ivec4 &a, float s) {
+        a = a + s;
         return (a);
     }
 
 
-    inline ivec4 &operator -= (ivec4 &a, float f) {
-        a = a - f;
+    inline ivec4 &operator -= (ivec4 &a, float s) {
+        a = a - s;
         return (a);
     }
 
 
-    inline ivec4 &operator *= (ivec4 &a, float f) {
-        a = a * f;
+    inline ivec4 &operator *= (ivec4 &a, float s) {
+        a = a * s;
         return (a);
     }
 
 
-    inline ivec4 &operator /= (ivec4 &a, float f) {
-        a = a / f;
+    inline ivec4 &operator /= (ivec4 &a, float s) {
+        a = a / s;
         return (a);
     }
 
 
-    inline ivec4 &operator %= (ivec4 &a, float f) {
-        a = a % f;
+    inline ivec4 &operator %= (ivec4 &a, float s) {
+        a = a % s;
         return (a);
-    }
-
-    /* Properties */
-
-    template <>
-    ivec4 init<ivec4>(int x) {
-        ivec4 v;
-        v.x = x;
-        v.y = 0;
-        v.z = 0;
-        v.w = 0;
-        return (v);
-    }
-
-
-    template <>
-    ivec4 init<ivec4>(int x, int y) {
-        ivec4 v;
-        v.x = x;
-        v.y = y;
-        v.z = 0;
-        v.w = 0;
-        return (v);
-    }
-
-
-    template <>
-    ivec4 init<ivec4>(int x, int y, int z) {
-        ivec4 v;
-        v.x = x;
-        v.y = y;
-        v.z = z;
-        v.w = 0;
-        return (v);
-    }
-
-
-    template <>
-    ivec4 init<ivec4>(int x, int y, int z, int w) {
-        ivec4 v;
-        v.x = x;
-        v.y = y;
-        v.z = z;
-        v.w = w;
-        return (v);
     }
 
     /* Distance operations */
 
     template <>
     float ln<ivec4>(ivec4 a) {
-        return (sqrtf(a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w));
+        return (sqrtf(a.x * a.x +
+                      a.y * a.y +
+                      a.z * a.z +
+                      a.w * a.w));
     }
 
 
     template <>
     float lnsq<ivec4>(ivec4 a) {
-        return (a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w);
+        return (a.x * a.x +
+                a.y * a.y +
+                a.z * a.z +
+                a.w * a.w);
     }
 
 
@@ -473,7 +461,10 @@ namespace alg {
 
     template <>
     float dot<ivec4>(ivec4 a, ivec4 b) {
-        return (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w);
+        return (a.x * b.x +
+                a.y * b.y +
+                a.z * b.z +
+                a.w * b.w);
     }
 
 
@@ -516,10 +507,10 @@ namespace alg {
     template <>
     ivec4 abs<ivec4>(ivec4 a) {
         ivec4 v = alg::init<ivec4>(
-            fabsf(a.x),
-            fabsf(a.y),
-            fabsf(a.z),
-            fabsf(a.w)
+            abs(a.x),
+            abs(a.y),
+            abs(a.z),
+            abs(a.w)
         ); return (v);
     }
 
@@ -545,61 +536,6 @@ namespace alg {
         ); return (v);
     }
 
-
-    template <>
-    ivec4 pow<ivec4>(ivec4 a, float f) {
-        ivec4 v = alg::init<ivec4>(
-            powf(a.x, f),
-            powf(a.y, f),
-            powf(a.z, f),
-            powf(a.w, f)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 fract<ivec4>(ivec4 a) {
-        ivec4 v = alg::init<ivec4>(
-            fract(a.x),
-            fract(a.y),
-            fract(a.z),
-            fract(a.w)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 floor<ivec4>(ivec4 a) {
-        ivec4 v = alg::init<ivec4>(
-            floorf(a.x),
-            floorf(a.y),
-            floorf(a.z),
-            floorf(a.w)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 ceil<ivec4>(ivec4 a) {
-        ivec4 v = alg::init<ivec4>(
-            ceilf(a.x),
-            ceilf(a.y),
-            ceilf(a.z),
-            ceilf(a.w)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 round<ivec4>(ivec4 a) {
-        ivec4 v = alg::init<ivec4>(
-            roundf(a.x),
-            roundf(a.y),
-            roundf(a.z),
-            roundf(a.w)
-        ); return (v);
-    }
-
     /* Constraints */
 
     template <>
@@ -609,17 +545,6 @@ namespace alg {
             min(a.y, b.y),
             min(a.z, b.z),
             min(a.w, b.w)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 min<ivec4>(ivec4 a, float f) {
-        ivec4 v = alg::init<ivec4>(
-            min(a.x, f),
-            min(a.y, f),
-            min(a.z, f),
-            min(a.w, f)
         ); return (v);
     }
 
@@ -636,34 +561,12 @@ namespace alg {
 
 
     template <>
-    ivec4 max<ivec4>(ivec4 a, float f) {
-        ivec4 v = alg::init<ivec4>(
-            max(a.x, f),
-            max(a.y, f),
-            max(a.z, f),
-            max(a.w, f)
-        ); return (v);
-    }
-
-
-    template <>
     ivec4 clamp<ivec4>(ivec4 a, ivec4 lo, ivec4 hi) {
         ivec4 v = alg::init<ivec4>(
             clamp(a.x, lo.x, hi.x),
             clamp(a.y, lo.y, hi.y),
             clamp(a.z, lo.z, hi.z),
             clamp(a.w, lo.w, hi.w)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 clamp<ivec4>(ivec4 a, float lo, float hi) {
-        ivec4 v = alg::init<ivec4>(
-            clamp(a.x, lo, hi),
-            clamp(a.y, lo, hi),
-            clamp(a.z, lo, hi),
-            clamp(a.w, lo, hi)
         ); return (v);
     }
 
@@ -676,28 +579,6 @@ namespace alg {
             lerp(a.y, b.y, t),
             lerp(a.z, b.z, t),
             lerp(a.w, b.w, t)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 step<ivec4>(ivec4 a, ivec4 x) {
-        ivec4 v = alg::init<ivec4>(
-            step(a.x, x.x),
-            step(a.y, x.y),
-            step(a.z, x.z),
-            step(a.w, x.w)
-        ); return (v);
-    }
-
-
-    template <>
-    ivec4 smoothstep<ivec4>(ivec4 e0, ivec4 e1, ivec4 x) {
-        ivec4 v = alg::init<ivec4>(
-            smoothstep(e0.x, e1.x, x.x),
-            smoothstep(e0.y, e1.y, x.y),
-            smoothstep(e0.z, e1.z, x.z),
-            smoothstep(e0.w, e1.w, x.w)
         ); return (v);
     }
 

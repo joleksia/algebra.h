@@ -20,6 +20,8 @@ vec4 alg_vec4mul(vec4, vec4);
 
 vec4 alg_vec4div(vec4, vec4);
 
+vec4 alg_vec4mod(vec4, vec4);
+
 vec4 alg_vec4adds(vec4, float);
 
 vec4 alg_vec4subs(vec4, float);
@@ -28,11 +30,9 @@ vec4 alg_vec4muls(vec4, float);
 
 vec4 alg_vec4divs(vec4, float);
 
-vec4 alg_vec4mulm(vec4, mat4);
-
-vec4 alg_vec4mod(vec4, vec4);
-
 vec4 alg_vec4modf(vec4, float);
+
+vec4 alg_vec4mulm(vec4, mat4);
 
 /* Boolean expressions */
 
@@ -74,10 +74,6 @@ vec4 alg_vec4sign(vec4);
 
 vec4 alg_vec4sqrt(vec4);
 
-vec4 alg_vec4pow(vec4, vec4);
-
-vec4 alg_vec4pows(vec4, float);
-
 vec4 alg_vec4fract(vec4);
 
 vec4 alg_vec4floor(vec4);
@@ -90,23 +86,13 @@ vec4 alg_vec4round(vec4);
 
 vec4 alg_vec4min(vec4, vec4);
 
-vec4 alg_vec4minf(vec4, float);
-
 vec4 alg_vec4max(vec4, vec4);
 
-vec4 alg_vec4maxf(vec4, float);
-
 vec4 alg_vec4clamp(vec4, vec4, vec4);
-
-vec4 alg_vec4clampf(vec4, float, float);
 
 /* Interpolation */
 
 vec4 alg_vec4lerp(vec4, vec4, float);
-
-vec4 alg_vec4step(vec4, vec4);
-
-vec4 alg_vec4smoothstep(vec4, vec4, vec4);
 
 /* Geometric operations */
 
@@ -236,10 +222,10 @@ vec4 alg_vec4mod(vec4 a, vec4 b) {
 
 vec4 alg_vec4mods(vec4 a, float s) {
     vec4 v = alg_vec4(
-        a.x - f * floorf(a.x / s),
-        a.y - f * floorf(a.y / s),
-        a.z - f * floorf(a.z / s),
-        a.w - f * floorf(a.w / s)
+        a.x - s * floorf(a.x / s),
+        a.y - s * floorf(a.y / s),
+        a.z - s * floorf(a.z / s),
+        a.w - s * floorf(a.w / s)
     ); return (v);
 }
 
@@ -254,7 +240,10 @@ bool alg_vec4eq(vec4 a, vec4 b) {
 
 
 bool alg_vec4ne(vec4 a, vec4 b) {
-    return (!alg_vec4eq(a, b));
+    return (fabsf(a.x - b.x) > 1e-6f ||
+            fabsf(a.y - b.y) > 1e-6f ||
+            fabsf(a.z - b.z) > 1e-6f ||
+            fabsf(a.w - b.w) > 1e-6f);
 }
 
 
@@ -457,32 +446,12 @@ vec4 alg_vec4min(vec4 a, vec4 b) {
 }
 
 
-vec4 alg_vec4minf(vec4 a, float f) {
-    vec4 v = alg_vec4(
-        alg_min(a.x, f),
-        alg_min(a.y, f),
-        alg_min(a.z, f),
-        alg_min(a.w, f)
-    ); return (v);
-}
-
-
 vec4 alg_vec4max(vec4 a, vec4 b) {
     vec4 v = alg_vec4(
         alg_max(a.x, b.x),
         alg_max(a.y, b.y),
         alg_max(a.z, b.z),
         alg_max(a.w, b.w)
-    ); return (v);
-}
-
-
-vec4 alg_vec4maxf(vec4 a, float f) {
-    vec4 v = alg_vec4(
-        alg_max(a.x, f),
-        alg_max(a.y, f),
-        alg_max(a.z, f),
-        alg_max(a.w, f)
     ); return (v);
 }
 
@@ -496,16 +465,6 @@ vec4 alg_vec4clamp(vec4 a, vec4 lo, vec4 hi) {
     ); return (v);
 }
 
-
-vec4 alg_vec4clampf(vec4 a, float lo, float hi) {
-    vec4 v = alg_vec4(
-        alg_clamp(a.x, lo, hi),
-        alg_clamp(a.y, lo, hi),
-        alg_clamp(a.z, lo, hi),
-        alg_clamp(a.w, lo, hi)
-    ); return (v);
-}
-
 /* Interpolation */
 
 vec4 alg_vec4lerp(vec4 a, vec4 b, float t) {
@@ -514,26 +473,6 @@ vec4 alg_vec4lerp(vec4 a, vec4 b, float t) {
         alg_lerp(a.y, b.y, t),
         alg_lerp(a.z, b.z, t),
         alg_lerp(a.w, b.w, t)
-    ); return (v);
-}
-
-
-vec4 alg_vec4step(vec4 a, vec4 x) {
-    vec4 v = alg_vec4(
-        alg_step(a.x, x.x),
-        alg_step(a.y, x.y),
-        alg_step(a.z, x.z),
-        alg_step(a.w, x.w)
-    ); return (v);
-}
-
-
-vec4 alg_vec4smoothstep(vec4 e0, vec4 e1, vec4 x) {
-    vec4 v = alg_vec4(
-        alg_smoothstep(e0.x, e1.x, x.x),
-        alg_smoothstep(e0.y, e1.y, x.y),
-        alg_smoothstep(e0.z, e1.z, x.z),
-        alg_smoothstep(e0.w, e1.w, x.w)
     ); return (v);
 }
 

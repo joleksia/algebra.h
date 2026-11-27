@@ -9,6 +9,20 @@
 
 namespace alg {
 
+    /* Properties */
+
+    template <>
+    vec4 init<vec4>(float);
+
+    template <>
+    vec4 init<vec4>(float, float);
+
+    template <>
+    vec4 init<vec4>(float, float, float);
+
+    template <>
+    vec4 init<vec4>(float, float, float, float);
+
     /* Math operations */
 
     inline vec4 operator + (vec4, vec4);
@@ -69,20 +83,6 @@ namespace alg {
     
     inline vec4 &operator %= (vec4 &, float);
 
-    /* Properties */
-
-    template <>
-    vec4 init<vec4>(float);
-
-    template <>
-    vec4 init<vec4>(float, float);
-
-    template <>
-    vec4 init<vec4>(float, float, float);
-
-    template <>
-    vec4 init<vec4>(float, float, float, float);
-
     /* Distance operations */
 
     template <>
@@ -121,12 +121,6 @@ namespace alg {
     vec4 sqrt<vec4>(vec4);
 
     template <>
-    vec4 pow<vec4>(vec4, vec4);
-
-    template <>
-    vec4 pow<vec4>(vec4, float);
-
-    template <>
     vec4 fract<vec4>(vec4);
 
     template <>
@@ -144,30 +138,15 @@ namespace alg {
     vec4 min<vec4>(vec4, vec4);
 
     template <>
-    vec4 min<vec4>(vec4, float);
-
-    template <>
     vec4 max<vec4>(vec4, vec4);
 
     template <>
-    vec4 max<vec4>(vec4, float);
-
-    template <>
     vec4 clamp<vec4>(vec4, vec4, vec4);
-
-    template <>
-    vec4 clamp<vec4>(vec4, float, float);
 
     /* Interpolation */
 
     template <>
     vec4 lerp<vec4>(vec4, vec4, float);
-
-    template <>
-    vec4 step<vec4>(vec4, vec4);
-
-    template <>
-    vec4 smoothstep<vec4>(vec4, vec4, vec4);
 
     /* Geometric operations */
 
@@ -186,6 +165,51 @@ namespace alg {
 #  include "utils.hpp"
 
 namespace alg {
+
+    /* Properties */
+
+    template <>
+    vec4 init<vec4>(float x) {
+        vec4 v;
+        v.x = x;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        v.w = 0.0f;
+        return (v);
+    }
+
+
+    template <>
+    vec4 init<vec4>(float x, float y) {
+        vec4 v;
+        v.x = x;
+        v.y = y;
+        v.z = 0.0f;
+        v.w = 0.0f;
+        return (v);
+    }
+
+
+    template <>
+    vec4 init<vec4>(float x, float y, float z) {
+        vec4 v;
+        v.x = x;
+        v.y = y;
+        v.z = z;
+        v.w = 0.0f;
+        return (v);
+    }
+
+
+    template <>
+    vec4 init<vec4>(float x, float y, float z, float w) {
+        vec4 v;
+        v.x = x;
+        v.y = y;
+        v.z = z;
+        v.w = w;
+        return (v);
+    }
 
     /* Math operations */
 
@@ -239,52 +263,52 @@ namespace alg {
     }
 
 
-    inline vec4 operator + (vec4 a, float f) {
+    inline vec4 operator + (vec4 a, float s) {
         vec4 v = alg::init<vec4>(
-            a.x + f,
-            a.y + f,
-            a.z + f,
-            a.w + f
+            a.x + s,
+            a.y + s,
+            a.z + s,
+            a.w + s
         ); return (v);
     }
 
 
-    inline vec4 operator - (vec4 a, float f) {
+    inline vec4 operator - (vec4 a, float s) {
         vec4 v = alg::init<vec4>(
-            a.x - f,
-            a.y - f,
-            a.z - f,
-            a.w - f
+            a.x - s,
+            a.y - s,
+            a.z - s,
+            a.w - s
         ); return (v);
     }
 
 
-    inline vec4 operator * (vec4 a, float f) {
+    inline vec4 operator * (vec4 a, float s) {
         vec4 v = alg::init<vec4>(
-            a.x * f,
-            a.y * f,
-            a.z * f,
-            a.w * f
+            a.x * s,
+            a.y * s,
+            a.z * s,
+            a.w * s
         ); return (v);
     }
 
 
-    inline vec4 operator / (vec4 a, float f) {
+    inline vec4 operator / (vec4 a, float s) {
         vec4 v = alg::init<vec4>(
-            f != 0.0f ? a.x / f : 0.0f,
-            f != 0.0f ? a.y / f : 0.0f,
-            f != 0.0f ? a.z / f : 0.0f,
-            f != 0.0f ? a.w / f : 0.0f
+            s != 0.0f ? a.x / s : 0.0f,
+            s != 0.0f ? a.y / s : 0.0f,
+            s != 0.0f ? a.z / s : 0.0f,
+            s != 0.0f ? a.w / s : 0.0f
         ); return (v);
     }
 
 
-    inline vec4 operator % (vec4 a, float f) {
+    inline vec4 operator % (vec4 a, float s) {
         vec4 v = alg::init<vec4>(
-            a.x - f * floorf(a.x / f),
-            a.y - f * floorf(a.y / f),
-            a.z - f * floorf(a.z / f),
-            a.w - f * floorf(a.w / f)
+            a.x - s * floorf(a.x / s),
+            a.y - s * floorf(a.y / s),
+            a.z - s * floorf(a.z / s),
+            a.w - s * floorf(a.w / s)
         ); return (v);
     }
 
@@ -309,7 +333,10 @@ namespace alg {
 
 
     inline bool operator != (vec4 a, vec4 b) {
-        return (!(a == b));
+        return (fabsf(a.x - b.x) > 1e-6f ||
+                fabsf(a.y - b.y) > 1e-6f ||
+                fabsf(a.z - b.z) > 1e-6f ||
+                fabsf(a.w - b.w) > 1e-6f);
     }
 
 
@@ -376,91 +403,52 @@ namespace alg {
     }
 
 
-    inline vec4 &operator += (vec4 &a, float f) {
-        a = a + f;
+    inline vec4 &operator += (vec4 &a, float s) {
+        a = a + s;
         return (a);
     }
 
 
-    inline vec4 &operator -= (vec4 &a, float f) {
-        a = a - f;
+    inline vec4 &operator -= (vec4 &a, float s) {
+        a = a - s;
         return (a);
     }
 
 
-    inline vec4 &operator *= (vec4 &a, float f) {
-        a = a * f;
+    inline vec4 &operator *= (vec4 &a, float s) {
+        a = a * s;
         return (a);
     }
 
 
-    inline vec4 &operator /= (vec4 &a, float f) {
-        a = a / f;
+    inline vec4 &operator /= (vec4 &a, float s) {
+        a = a / s;
         return (a);
     }
 
 
-    inline vec4 &operator %= (vec4 &a, float f) {
-        a = a % f;
+    inline vec4 &operator %= (vec4 &a, float s) {
+        a = a % s;
         return (a);
-    }
-
-    /* Properties */
-
-    template <>
-    vec4 init<vec4>(float x) {
-        vec4 v;
-        v.x = x;
-        v.y = 0.0f;
-        v.z = 0.0f;
-        v.w = 0.0f;
-        return (v);
-    }
-
-
-    template <>
-    vec4 init<vec4>(float x, float y) {
-        vec4 v;
-        v.x = x;
-        v.y = y;
-        v.z = 0.0f;
-        v.w = 0.0f;
-        return (v);
-    }
-
-
-    template <>
-    vec4 init<vec4>(float x, float y, float z) {
-        vec4 v;
-        v.x = x;
-        v.y = y;
-        v.z = z;
-        v.w = 0.0f;
-        return (v);
-    }
-
-
-    template <>
-    vec4 init<vec4>(float x, float y, float z, float w) {
-        vec4 v;
-        v.x = x;
-        v.y = y;
-        v.z = z;
-        v.w = w;
-        return (v);
     }
 
     /* Distance operations */
 
     template <>
     float ln<vec4>(vec4 a) {
-        return (sqrtf(a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w));
+        return (sqrtf(a.x * a.x +
+                      a.y * a.y +
+                      a.z * a.z +
+                      a.w * a.w));
     }
 
 
     template <>
     float lnsq<vec4>(vec4 a) {
-        return (a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w);
+        return (a.x * a.x +
+                a.y * a.y +
+                a.z * a.z +
+                a.w * a.w);
     }
 
 
@@ -485,7 +473,10 @@ namespace alg {
 
     template <>
     float dot<vec4>(vec4 a, vec4 b) {
-        return (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w);
+        return (a.x * b.x +
+                a.y * b.y +
+                a.z * b.z +
+                a.w * b.w);
     }
 
 
@@ -559,17 +550,6 @@ namespace alg {
 
 
     template <>
-    vec4 pow<vec4>(vec4 a, float f) {
-        vec4 v = alg::init<vec4>(
-            powf(a.x, f),
-            powf(a.y, f),
-            powf(a.z, f),
-            powf(a.w, f)
-        ); return (v);
-    }
-
-
-    template <>
     vec4 fract<vec4>(vec4 a) {
         vec4 v = alg::init<vec4>(
             fract(a.x),
@@ -626,34 +606,12 @@ namespace alg {
 
 
     template <>
-    vec4 min<vec4>(vec4 a, float f) {
-        vec4 v = alg::init<vec4>(
-            min(a.x, f),
-            min(a.y, f),
-            min(a.z, f),
-            min(a.w, f)
-        ); return (v);
-    }
-
-
-    template <>
     vec4 max<vec4>(vec4 a, vec4 b) {
         vec4 v = alg::init<vec4>(
             max(a.x, b.x),
             max(a.y, b.y),
             max(a.z, b.z),
             max(a.w, b.w)
-        ); return (v);
-    }
-
-
-    template <>
-    vec4 max<vec4>(vec4 a, float f) {
-        vec4 v = alg::init<vec4>(
-            max(a.x, f),
-            max(a.y, f),
-            max(a.z, f),
-            max(a.w, f)
         ); return (v);
     }
 
@@ -668,17 +626,6 @@ namespace alg {
         ); return (v);
     }
 
-
-    template <>
-    vec4 clamp<vec4>(vec4 a, float lo, float hi) {
-        vec4 v = alg::init<vec4>(
-            clamp(a.x, lo, hi),
-            clamp(a.y, lo, hi),
-            clamp(a.z, lo, hi),
-            clamp(a.w, lo, hi)
-        ); return (v);
-    }
-
     /* Interpolation */
 
     template <>
@@ -688,28 +635,6 @@ namespace alg {
             lerp(a.y, b.y, t),
             lerp(a.z, b.z, t),
             lerp(a.w, b.w, t)
-        ); return (v);
-    }
-
-
-    template <>
-    vec4 step<vec4>(vec4 a, vec4 x) {
-        vec4 v = alg::init<vec4>(
-            step(a.x, x.x),
-            step(a.y, x.y),
-            step(a.z, x.z),
-            step(a.w, x.w)
-        ); return (v);
-    }
-
-
-    template <>
-    vec4 smoothstep<vec4>(vec4 e0, vec4 e1, vec4 x) {
-        vec4 v = alg::init<vec4>(
-            smoothstep(e0.x, e1.x, x.x),
-            smoothstep(e0.y, e1.y, x.y),
-            smoothstep(e0.z, e1.z, x.z),
-            smoothstep(e0.w, e1.w, x.w)
         ); return (v);
     }
 
