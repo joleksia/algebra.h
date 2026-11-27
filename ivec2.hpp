@@ -4,6 +4,8 @@
 # include "./algebra-fwd.hpp"
 # include "./type/ivec2.hpp"
 # include "./type/mat2.hpp"
+#
+# define alg_ivec2_ptr(v) ((int *) &v.x)
 
 namespace alg {
 
@@ -18,16 +20,6 @@ namespace alg {
     inline ivec2 operator / (ivec2, ivec2);
 
     inline ivec2 operator % (ivec2, ivec2);
-
-    inline ivec2 operator + (ivec2, float);
-
-    inline ivec2 operator - (ivec2, float);
-
-    inline ivec2 operator * (ivec2, float);
-
-    inline ivec2 operator / (ivec2, float);
-
-    inline ivec2 operator % (ivec2, float);
 
     inline ivec2 operator + (ivec2, int);
 
@@ -66,16 +58,6 @@ namespace alg {
     inline ivec2 &operator /= (ivec2 &, ivec2);
 
     inline ivec2 &operator %= (ivec2 &, ivec2);
-
-    inline ivec2 &operator += (ivec2 &, float);
-
-    inline ivec2 &operator -= (ivec2 &, float);
-
-    inline ivec2 &operator *= (ivec2 &, float);
-
-    inline ivec2 &operator /= (ivec2 &, float);
-
-    inline ivec2 &operator %= (ivec2 &, float);
     
     inline ivec2 &operator += (ivec2 &, int);
 
@@ -162,9 +144,6 @@ namespace alg {
 	ivec2 clamp<ivec2>(ivec2, ivec2, ivec2);
 
     template <>
-	ivec2 clamp<ivec2>(ivec2, float, float);
-
-    template <>
 	ivec2 clamp<ivec2>(ivec2, int, int);
 
     /* Interpolation */
@@ -235,48 +214,48 @@ namespace alg {
 
     inline ivec2 operator % (ivec2 a, ivec2 b) {
         ivec2 v = alg::init<ivec2>(
-            a.x - b.x * floorf(a.x / b.x),
-            a.y - b.y * floorf(a.y / b.y)
+            a.x % b.x,
+            a.y % b.y
         ); return (v);
     }
 
 
-    inline ivec2 operator + (ivec2 a, float f) {
+    inline ivec2 operator + (ivec2 a, int i) {
         ivec2 v = alg::init<ivec2>(
-            a.x + f,
-            a.y + f
+            a.x + i,
+            a.y + i
         ); return (v);
     }
 
 
-    inline ivec2 operator - (ivec2 a, float f) {
+    inline ivec2 operator - (ivec2 a, int i) {
         ivec2 v = alg::init<ivec2>(
-            a.x - f,
-            a.y - f
+            a.x - i,
+            a.y - i
         ); return (v);
     }
 
 
-    inline ivec2 operator * (ivec2 a, float f) {
+    inline ivec2 operator * (ivec2 a, int i) {
         ivec2 v = alg::init<ivec2>(
-            a.x * f,
-            a.y * f
+            a.x * i,
+            a.y * i
         ); return (v);
     }
 
 
-    inline ivec2 operator / (ivec2 a, float f) {
+    inline ivec2 operator / (ivec2 a, int i) {
         ivec2 v = alg::init<ivec2>(
-            f != 0 ? a.x / f : 0,
-            f != 0 ? a.y / f : 0
+            i != 0 ? a.x / i : 0,
+            i != 0 ? a.y / i : 0
         ); return (v);
     }
 
 
-    inline ivec2 operator % (ivec2 a, float f) {
+    inline ivec2 operator % (ivec2 a, int i) {
         ivec2 v = alg::init<ivec2>(
-            a.x - f * floorf(a.x / f),
-            a.y - f * floorf(a.y / f)
+            a.x % i,
+            a.y % i 
         ); return (v);
     }
 
@@ -356,32 +335,32 @@ namespace alg {
     }
 
 
-    inline ivec2 &operator += (ivec2 &a, float f) {
-        a = a + f;
+    inline ivec2 &operator += (ivec2 &a, int i) {
+        a = a + i;
         return (a);
     }
 
 
-    inline ivec2 &operator -= (ivec2 &a, float f) {
-        a = a - f;
+    inline ivec2 &operator -= (ivec2 &a, int i) {
+        a = a - i;
         return (a);
     }
 
 
-    inline ivec2 &operator *= (ivec2 &a, float f) {
-        a = a * f;
+    inline ivec2 &operator *= (ivec2 &a, int i) {
+        a = a * i;
         return (a);
     }
 
 
-    inline ivec2 &operator /= (ivec2 &a, float f) {
-        a = a / f;
+    inline ivec2 &operator /= (ivec2 &a, int i) {
+        a = a / i;
         return (a);
     }
 
 
-    inline ivec2 &operator %= (ivec2 &a, float f) {
-        a = a % f;
+    inline ivec2 &operator %= (ivec2 &a, int i) {
+        a = a % i;
         return (a);
     }
 
@@ -486,10 +465,10 @@ namespace alg {
 
 
     template <>
-	ivec2 pow<ivec2>(ivec2 a, float f) {
+	ivec2 pow<ivec2>(ivec2 a, int i) {
         ivec2 v = alg::init<ivec2>(
-            powf(a.x, f),
-            powf(a.y, f)
+            pow(a.x, i),
+            pow(a.y, i)
         ); return (v);
 	}
 
@@ -500,15 +479,6 @@ namespace alg {
         ivec2 v = alg::init<ivec2>(
             min(a.x, b.x),
             min(a.y, b.y)
-        ); return (v);
-	}
-
-
-    template <>
-	ivec2 min<ivec2>(ivec2 a, float f) {
-        ivec2 v = alg::init<ivec2>(
-            min(a.x, f),
-            min(a.y, f)
         ); return (v);
 	}
 
@@ -527,15 +497,6 @@ namespace alg {
         ivec2 v = alg::init<ivec2>(
             max(a.x, b.x),
             max(a.y, b.y)
-        ); return (v);
-	}
-
-
-    template <>
-	ivec2 max<ivec2>(ivec2 a, float f) {
-        ivec2 v = alg::init<ivec2>(
-            max(a.x, f),
-            max(a.y, f)
         ); return (v);
 	}
 
@@ -564,7 +525,7 @@ namespace alg {
             clamp(a.x, lo, hi),
             clamp(a.y, lo, hi)
         ); return (v);
-	
+    }
 
     /* Interpolation */
 

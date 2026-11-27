@@ -14,6 +14,9 @@
 # include "./type/vec3.h"
 # include "./vec3.h"
 #
+# include "./type/ivec3.h"
+# include "./ivec3.h"
+#
 # include "./type/vec4.h"
 # include "./vec4.h"
 #

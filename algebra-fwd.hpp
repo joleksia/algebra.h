@@ -7,17 +7,17 @@
 
 namespace alg {
 
-    template <typename T>
-	T init(float);
+    template <typename T, typename U>
+	T init(U);
 
-    template <typename T>
-	T init(float, float);
+    template <typename T, typename U>
+	T init(U, U);
 
-    template <typename T>
-	T init(float, float, float);
+    template <typename T, typename U>
+	T init(U, U, U);
 
-    template <typename T>
-	T init(float, float, float, float);
+    template <typename T, typename U>
+	T init(U, U, U, U);
  
     template <typename T>
 	T rotate(float);
@@ -141,9 +141,6 @@ namespace alg {
 	T neg(T);
     
     template <typename T>
-	T transpose(T);
-    
-    template <typename T>
 	T inv(T);
     
     template <typename T>
@@ -171,7 +168,7 @@ namespace alg {
 	T scale(U);
     
     template <typename T, typename U>
-	T translate(U);
+	T trans(U);
     
     template <typename T>
 	T frust(float, float, float, float, float, float);
