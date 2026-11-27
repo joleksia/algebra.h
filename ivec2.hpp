@@ -9,6 +9,14 @@
 
 namespace alg {
 
+    /* Properties */
+
+    template <>
+	ivec2 init<ivec2>(float);
+
+    template <>
+	ivec2 init<ivec2>(float, float);
+
     /* Math operations */
 
     inline ivec2 operator + (ivec2, ivec2);
@@ -68,14 +76,6 @@ namespace alg {
     inline ivec2 &operator /= (ivec2 &, int);
 
     inline ivec2 &operator %= (ivec2 &, int);
-
-    /* Properties */
-
-    template <>
-	ivec2 init<ivec2>(float);
-
-    template <>
-	ivec2 init<ivec2>(float, float);
     
     /* Distance Operations */
 
@@ -114,53 +114,23 @@ namespace alg {
     template <>
 	ivec2 sqrt<ivec2>(ivec2);
 
-    template <>
-	ivec2 pow<ivec2>(ivec2, int);
-
-    template <>
-	ivec2 pow<ivec2>(ivec2, float);
-
     /* Constraints */
 
     template <>
 	ivec2 min<ivec2>(ivec2, ivec2);
 
     template <>
-	ivec2 min<ivec2>(ivec2, float);
-
-    template <>
-	ivec2 min<ivec2>(ivec2, int);
-
-    template <>
 	ivec2 max<ivec2>(ivec2, ivec2);
 
     template <>
-	ivec2 max<ivec2>(ivec2, float);
-
-    template <>
-	ivec2 max<ivec2>(ivec2, int);
-
-    template <>
 	ivec2 clamp<ivec2>(ivec2, ivec2, ivec2);
-
-    template <>
-	ivec2 clamp<ivec2>(ivec2, int, int);
 
     /* Interpolation */
 
     template <>
 	ivec2 lerp<ivec2>(ivec2, ivec2, float);
 
-    template <>
-	ivec2 step<ivec2>(ivec2, ivec2);
-
-    template <>
-	ivec2 smoothstep<ivec2>(ivec2, ivec2, ivec2);
-
     /* Geometric operations */
-
-    template <>
-	ivec2 perp<ivec2>(ivec2);
 
     template <>
 	float angle<ivec2>(ivec2, ivec2);
@@ -174,9 +144,29 @@ namespace alg {
 #  define _ivec2_impl_hpp_ 1
 #
 #  include <cmath>
+#  include <cstdlib>
 #  include "utils.hpp"
 
 namespace alg {
+
+    /* Properties */
+
+    template <>
+	ivec2 init<ivec2>(float x) {
+        ivec2 v;
+        v.x = x;
+        v.y = 0;
+        return (v);
+	}
+
+
+    template <>
+	ivec2 init<ivec2>(float x, float y) {
+        ivec2 v;
+        v.x = x;
+        v.y = y;
+        return (v);
+	}
 
     /* Math operations */
 
@@ -364,25 +354,6 @@ namespace alg {
         return (a);
     }
 
-    /* Properties */
-
-    template <>
-	ivec2 init<ivec2>(float x) {
-        ivec2 v;
-        v.x = x;
-        v.y = 0;
-        return (v);
-	}
-
-
-    template <>
-	ivec2 init<ivec2>(float x, float y) {
-        ivec2 v;
-        v.x = x;
-        v.y = y;
-        return (v);
-	}
-
     /* Distance Operations */
 
     template <>
@@ -463,15 +434,6 @@ namespace alg {
         ); return (v);
 	}
 
-
-    template <>
-	ivec2 pow<ivec2>(ivec2 a, int i) {
-        ivec2 v = alg::init<ivec2>(
-            pow(a.x, i),
-            pow(a.y, i)
-        ); return (v);
-	}
-
     /* Constraints */
 
     template <>
@@ -479,15 +441,6 @@ namespace alg {
         ivec2 v = alg::init<ivec2>(
             min(a.x, b.x),
             min(a.y, b.y)
-        ); return (v);
-	}
-
-
-    template <>
-	ivec2 min<ivec2>(ivec2 a, int i) {
-        ivec2 v = alg::init<ivec2>(
-            min(a.x, i),
-            min(a.y, i)
         ); return (v);
 	}
 
@@ -502,30 +455,12 @@ namespace alg {
 
 
     template <>
-	ivec2 max<ivec2>(ivec2 a, int i) {
-        ivec2 v = alg::init<ivec2>(
-            max(a.x, i),
-            max(a.y, i)
-        ); return (v);
-	}
-
-
-    template <>
 	ivec2 clamp<ivec2>(ivec2 a, ivec2 lo, ivec2 hi) {
         ivec2 v = alg::init<ivec2>(
             clamp(a.x, lo.x, hi.x),
             clamp(a.y, lo.y, hi.y)
         ); return (v);
 	}
-
-
-    template <>
-	ivec2 clamp<ivec2>(ivec2 a, int lo, int hi) {
-        ivec2 v = alg::init<ivec2>(
-            clamp(a.x, lo, hi),
-            clamp(a.y, lo, hi)
-        ); return (v);
-    }
 
     /* Interpolation */
 
@@ -537,32 +472,7 @@ namespace alg {
         ); return (v);
 	}
 
-
-    template <>
-	ivec2 step<ivec2>(ivec2 a, ivec2 x) {
-        ivec2 v = alg::init<ivec2>(
-            step(a.x, x.x),
-            step(a.y, x.y)
-        ); return (v);
-	}
-
-
-    template <>
-	ivec2 smoothstep<ivec2>(ivec2 e0, ivec2 e1, ivec2 x) {
-        ivec2 v = alg::init<ivec2>(
-            smoothstep(e0.x, e1.x, x.x),
-            smoothstep(e0.y, e1.y, x.y)
-        ); return (v);
-	}
-
     /* Geometric operations */
-
-    template <>
-	ivec2 perp<ivec2>(ivec2 a) {
-        ivec2 v = alg::init<ivec2>(-a.y, a.x);
-        return (v);
-	}
-
 
     template <>
 	float angle<ivec2>(ivec2 a, ivec2 b) {

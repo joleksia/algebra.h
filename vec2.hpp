@@ -9,6 +9,14 @@
 
 namespace alg {
 
+    /* Properties */
+
+    template <>
+	vec2 init<vec2>(float);
+
+    template <>
+	vec2 init<vec2>(float, float);
+
     /* Math operations */
 
     inline vec2 operator + (vec2, vec2);
@@ -68,14 +76,6 @@ namespace alg {
     inline vec2 &operator /= (vec2 &, float);
 
     inline vec2 &operator %= (vec2 &, float);
-
-    /* Properties */
-
-    template <>
-	vec2 init<vec2>(float);
-
-    template <>
-	vec2 init<vec2>(float, float);
     
     /* Distance Operations */
 
@@ -100,6 +100,9 @@ namespace alg {
 	float det(vec2, vec2);
 
     template <>
+	float cross(vec2, vec2);
+
+    template <>
 	vec2 norm<vec2>(vec2);
 
     template <>
@@ -113,9 +116,6 @@ namespace alg {
 
     template <>
 	vec2 sqrt<vec2>(vec2);
-
-    template <>
-	vec2 pow<vec2>(vec2, float);
 
     template <>
 	vec2 fract<vec2>(vec2);
@@ -135,44 +135,23 @@ namespace alg {
 	vec2 min<vec2>(vec2, vec2);
 
     template <>
-	vec2 min<vec2>(vec2, float);
-
-    template <>
 	vec2 max<vec2>(vec2, vec2);
 
     template <>
-	vec2 max<vec2>(vec2, float);
-
-    template <>
 	vec2 clamp<vec2>(vec2, vec2, vec2);
-
-    template <>
-	vec2 clamp<vec2>(vec2, float, float);
 
     /* Interpolation */
 
     template <>
 	vec2 lerp<vec2>(vec2, vec2, float);
 
-    template <>
-	vec2 step<vec2>(vec2, vec2);
-
-    template <>
-	vec2 smoothstep<vec2>(vec2, vec2, vec2);
-
     /* Geometric operations */
-
-    template <>
-	vec2 perp<vec2>(vec2);
 
     template <>
 	vec2 reflect<vec2>(vec2, vec2);
 
     template <>
 	vec2 refract<vec2>(vec2, vec2, float);
-
-    template <>
-	vec2 rotate<vec2>(vec2, float);
 
     template <>
 	float angle<vec2>(vec2, vec2);
@@ -186,9 +165,29 @@ namespace alg {
 #  define _vec2_impl_hpp_ 1
 #
 #  include <cmath>
+#  include <cstdlib>
 #  include "utils.hpp"
 
 namespace alg {
+
+    /* Properties */
+
+    template <>
+	vec2 init<vec2>(float x) {
+        vec2 v;
+        v.x = x;
+        v.y = 0.0f;
+        return (v);
+	}
+
+
+    template <>
+	vec2 init<vec2>(float x, float y) {
+        vec2 v;
+        v.x = x;
+        v.y = y;
+        return (v);
+	}
 
     /* Math operations */
 
@@ -232,42 +231,42 @@ namespace alg {
     }
 
 
-    inline vec2 operator + (vec2 a, float f) {
+    inline vec2 operator + (vec2 a, float s) {
         vec2 v = alg::init<vec2>(
-            a.x + f,
-            a.y + f
+            a.x + s,
+            a.y + s
         ); return (v);
     }
 
 
-    inline vec2 operator - (vec2 a, float f) {
+    inline vec2 operator - (vec2 a, float s) {
         vec2 v = alg::init<vec2>(
-            a.x - f,
-            a.y - f
+            a.x - s,
+            a.y - s
         ); return (v);
     }
 
 
-    inline vec2 operator * (vec2 a, float f) {
+    inline vec2 operator * (vec2 a, float s) {
         vec2 v = alg::init<vec2>(
-            a.x * f,
-            a.y * f
+            a.x * s,
+            a.y * s
         ); return (v);
     }
 
 
-    inline vec2 operator / (vec2 a, float f) {
+    inline vec2 operator / (vec2 a, float s) {
         vec2 v = alg::init<vec2>(
-            f != 0.0f ? a.x / f : 0.0f,
-            f != 0.0f ? a.y / f : 0.0f
+            s != 0.0f ? a.x / s : 0.0f,
+            s != 0.0f ? a.y / s : 0.0f
         ); return (v);
     }
 
 
-    inline vec2 operator % (vec2 a, float f) {
+    inline vec2 operator % (vec2 a, float s) {
         vec2 v = alg::init<vec2>(
-            a.x - f * floorf(a.x / f),
-            a.y - f * floorf(a.y / f)
+            a.x - s * floorf(a.x / s),
+            a.y - s * floorf(a.y / s)
         ); return (v);
     }
 
@@ -347,53 +346,34 @@ namespace alg {
     }
 
 
-    inline vec2 &operator += (vec2 &a, float f) {
-        a = a + f;
+    inline vec2 &operator += (vec2 &a, float s) {
+        a = a + s;
         return (a);
     }
 
 
-    inline vec2 &operator -= (vec2 &a, float f) {
-        a = a - f;
+    inline vec2 &operator -= (vec2 &a, float s) {
+        a = a - s;
         return (a);
     }
 
 
-    inline vec2 &operator *= (vec2 &a, float f) {
-        a = a * f;
+    inline vec2 &operator *= (vec2 &a, float s) {
+        a = a * s;
         return (a);
     }
 
 
-    inline vec2 &operator /= (vec2 &a, float f) {
-        a = a / f;
+    inline vec2 &operator /= (vec2 &a, float s) {
+        a = a / s;
         return (a);
     }
 
 
-    inline vec2 &operator %= (vec2 &a, float f) {
-        a = a % f;
+    inline vec2 &operator %= (vec2 &a, float s) {
+        a = a % s;
         return (a);
     }
-
-    /* Properties */
-
-    template <>
-	vec2 init<vec2>(float x) {
-        vec2 v;
-        v.x = x;
-        v.y = 0.0f;
-        return (v);
-	}
-
-
-    template <>
-	vec2 init<vec2>(float x, float y) {
-        vec2 v;
-        v.x = x;
-        v.y = y;
-        return (v);
-	}
 
     /* Distance Operations */
 
@@ -432,6 +412,12 @@ namespace alg {
 
     template <>
 	float det(vec2 a, vec2 b) {
+        return (a.x * b.y - a.y * b.x);
+	}
+
+
+    template <>
+	float cross(vec2 a, vec2 b) {
         return (a.x * b.y - a.y * b.x);
 	}
 
@@ -477,15 +463,6 @@ namespace alg {
         vec2 v = alg::init<vec2>(
             sqrtf(a.x),
             sqrtf(a.y)
-        ); return (v);
-	}
-
-
-    template <>
-	vec2 pow<vec2>(vec2 a, float f) {
-        vec2 v = alg::init<vec2>(
-            powf(a.x, f),
-            powf(a.y, f)
         ); return (v);
 	}
 
@@ -537,15 +514,6 @@ namespace alg {
 
 
     template <>
-	vec2 min<vec2>(vec2 a, float f) {
-        vec2 v = alg::init<vec2>(
-            min(a.x, f),
-            min(a.y, f)
-        ); return (v);
-	}
-
-
-    template <>
 	vec2 max<vec2>(vec2 a, vec2 b) {
         vec2 v = alg::init<vec2>(
             max(a.x, b.x),
@@ -555,28 +523,10 @@ namespace alg {
 
 
     template <>
-	vec2 max<vec2>(vec2 a, float f) {
-        vec2 v = alg::init<vec2>(
-            max(a.x, f),
-            max(a.y, f)
-        ); return (v);
-	}
-
-
-    template <>
 	vec2 clamp<vec2>(vec2 a, vec2 lo, vec2 hi) {
         vec2 v = alg::init<vec2>(
             clamp(a.x, lo.x, hi.x),
             clamp(a.y, lo.y, hi.y)
-        ); return (v);
-	}
-
-
-    template <>
-	vec2 clamp<vec2>(vec2 a, float lo, float hi) {
-        vec2 v = alg::init<vec2>(
-            clamp(a.x, lo, hi),
-            clamp(a.y, lo, hi)
         ); return (v);
 	}
 
@@ -590,32 +540,7 @@ namespace alg {
         ); return (v);
 	}
 
-
-    template <>
-	vec2 step<vec2>(vec2 a, vec2 x) {
-        vec2 v = alg::init<vec2>(
-            step(a.x, x.x),
-            step(a.y, x.y)
-        ); return (v);
-	}
-
-
-    template <>
-	vec2 smoothstep<vec2>(vec2 e0, vec2 e1, vec2 x) {
-        vec2 v = alg::init<vec2>(
-            smoothstep(e0.x, e1.x, x.x),
-            smoothstep(e0.y, e1.y, x.y)
-        ); return (v);
-	}
-
     /* Geometric operations */
-
-    template <>
-	vec2 perp<vec2>(vec2 a) {
-        vec2 v = alg::init<vec2>(-a.y, a.x);
-        return (v);
-	}
-
 
     template <>
 	vec2 reflect<vec2>(vec2 a, vec2 n) {
@@ -639,17 +564,6 @@ namespace alg {
         }
 
         return (v);
-	}
-
-
-    template <>
-	vec2 rotate<vec2>(vec2 a, float f) {
-        float s = sinf(f);
-        float c = cosf(f);
-        vec2  v = alg::init<vec2>(
-            c * a.x - s * a.y,
-            s * a.x + c * a.y
-        ); return (v);
 	}
 
 

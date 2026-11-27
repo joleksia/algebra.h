@@ -21,13 +21,17 @@ vec2 alg_vec2mul(vec2, vec2);
 
 vec2 alg_vec2div(vec2, vec2);
 
-vec2 alg_vec2addf(vec2, float);
+vec2 alg_vec2mod(vec2, vec2);
 
-vec2 alg_vec2subf(vec2, float);
+vec2 alg_vec2adds(vec2, float);
 
-vec2 alg_vec2mulf(vec2, float);
+vec2 alg_vec2subs(vec2, float);
 
-vec2 alg_vec2divf(vec2, float);
+vec2 alg_vec2muls(vec2, float);
+
+vec2 alg_vec2divs(vec2, float);
+
+vec2 alg_vec2mods(vec2, float);
 
 vec2 alg_vec2mulm(vec2, mat2);
 
@@ -73,10 +77,6 @@ vec2 alg_vec2sign(vec2);
 
 vec2 alg_vec2sqrt(vec2);
 
-vec2 alg_vec2pow(vec2, vec2);
-
-vec2 alg_vec2powf(vec2, float);
-
 vec2 alg_vec2fract(vec2);
 
 vec2 alg_vec2floor(vec2);
@@ -85,41 +85,23 @@ vec2 alg_vec2ceil(vec2);
 
 vec2 alg_vec2round(vec2);
 
-vec2 alg_vec2mod(vec2, vec2);
-
-vec2 alg_vec2modf(vec2, float);
-
 /* Constraints */
 
 vec2 alg_vec2min(vec2, vec2);
 
-vec2 alg_vec2minf(vec2, float);
-
 vec2 alg_vec2max(vec2, vec2);
 
-vec2 alg_vec2maxf(vec2, float);
-
 vec2 alg_vec2clamp(vec2, vec2, vec2);
-
-vec2 alg_vec2clampf(vec2, float, float);
 
 /* Interpolation */
 
 vec2 alg_vec2lerp(vec2, vec2, float);
 
-vec2 alg_vec2step(vec2, vec2);
-
-vec2 alg_vec2smoothstep(vec2, vec2, vec2);
-
 /* Geometric operations */
-
-vec2 alg_vec2perp(vec2);
 
 vec2 alg_vec2reflect(vec2, vec2);
 
 vec2 alg_vec2refract(vec2, vec2, float);
-
-vec2 alg_vec2rotate(vec2, float);
 
 float alg_vec2angle(vec2, vec2);
 
@@ -130,6 +112,7 @@ float alg_vec2angle(vec2, vec2);
 #  define _vec2_impl_h_ 1
 #
 #  include <math.h>
+#  include <stdlib.h>
 #  include "utils.h"
 
 /* Properties */
@@ -182,34 +165,50 @@ vec2 alg_vec2div(vec2 a, vec2 b) {
 }
 
 
-vec2 alg_vec2addf(vec2 a, float f) {
+vec2 alg_vec2mod(vec2 a, vec2 b) {
     vec2 v = alg_vec2(
-        a.x + f,
-        a.y + f
+        a.x - b.x * floorf(a.x / b.x),
+        a.y - b.y * floorf(a.y / b.y)
     ); return (v);
 }
 
 
-vec2 alg_vec2subf(vec2 a, float f) {
+vec2 alg_vec2adds(vec2 a, float s) {
     vec2 v = alg_vec2(
-        a.x - f,
-        a.y - f
+        a.x + s,
+        a.y + s
     ); return (v);
 }
 
 
-vec2 alg_vec2mulf(vec2 a, float f) {
+vec2 alg_vec2subs(vec2 a, float s) {
     vec2 v = alg_vec2(
-        a.x * f,
-        a.y * f
+        a.x - s,
+        a.y - s
     ); return (v);
 }
 
 
-vec2 alg_vec2divf(vec2 a, float f) {
+vec2 alg_vec2muls(vec2 a, float s) {
     vec2 v = alg_vec2(
-        f != 0.0f ? a.x / f : 0.0f,
-        f != 0.0f ? a.y / f : 0.0f
+        a.x * s,
+        a.y * s
+    ); return (v);
+}
+
+
+vec2 alg_vec2divs(vec2 a, float s) {
+    vec2 v = alg_vec2(
+        s != 0.0f ? a.x / s : 0.0f,
+        s != 0.0f ? a.y / s : 0.0f
+    ); return (v);
+}
+
+
+vec2 alg_vec2mods(vec2 a, float s) {
+    vec2 v = alg_vec2(
+        v.x = a.x - s * floorf(a.x / s),
+        v.y = a.y - s * floorf(a.y / s)
     ); return (v);
 }
 
@@ -224,14 +223,14 @@ vec2 alg_vec2mulm(vec2 a, mat2 m) {
 /* Boolean expressions */
 
 bool alg_vec2eq(vec2 a, vec2 b) {
-    return (alg_absf(a.x - b.x) < 1e-6f &&
-            alg_absf(a.y - b.y) < 1e-6f);
+    return (fabsf(a.x - b.x) < 1e-6f &&
+            fabsf(a.y - b.y) < 1e-6f);
 }
 
 
 bool alg_vec2ne(vec2 a, vec2 b) {
-    return (alg_absf(a.x - b.x) > 1e-6f ||
-            alg_absf(a.y - b.y) > 1e-6f);
+    return (fabsf(a.x - b.x) > 1e-6f ||
+            fabsf(a.y - b.y) > 1e-6f);
 }
 
 
@@ -316,8 +315,8 @@ vec2 alg_vec2neg(vec2 a) {
 
 vec2 alg_vec2abs(vec2 a) {
     vec2 v = alg_vec2(
-        alg_absf(a.x),
-        alg_absf(a.y)
+        fabsf(a.x),
+        fabsf(a.y)
     ); return (v);
 }
 
@@ -334,22 +333,6 @@ vec2 alg_vec2sqrt(vec2 a) {
     vec2 v = alg_vec2(
         sqrtf(a.x),
         sqrtf(a.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2pow(vec2 a, vec2 b) {
-    vec2 v = alg_vec2(
-        powf(a.x, b.x),
-        powf(a.y, b.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2powf(vec2 a, float f) {
-    vec2 v = alg_vec2(
-        powf(a.x, f),
-        powf(a.y, f)
     ); return (v);
 }
 
@@ -385,68 +368,28 @@ vec2 alg_vec2round(vec2 a) {
     ); return (v);
 }
 
-
-vec2 alg_vec2mod(vec2 a, vec2 b) {
-    vec2 v = alg_vec2(
-        a.x - b.x * floorf(a.x / b.x),
-        a.y - b.y * floorf(a.y / b.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2modf(vec2 a, float f) {
-    vec2 v = alg_vec2(
-    v.x = a.x - f * floorf(a.x / f),
-    v.y = a.y - f * floorf(a.y / f)
-    ); return (v);
-}
-
 /* Constraints */
 
 vec2 alg_vec2min(vec2 a, vec2 b) {
     vec2 v = alg_vec2(
-        alg_minf(a.x, b.x),
-        alg_minf(a.y, b.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2minf(vec2 a, float f) {
-    vec2 v = alg_vec2(
-        alg_minf(a.x, f),
-        alg_minf(a.y, f)
+        alg_min(a.x, b.x),
+        alg_min(a.y, b.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2max(vec2 a, vec2 b) {
     vec2 v = alg_vec2(
-        alg_maxf(a.x, b.x),
-        alg_maxf(a.y, b.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2maxf(vec2 a, float f) {
-    vec2 v = alg_vec2(
-        alg_maxf(a.x, f),
-        alg_maxf(a.y, f)
+        alg_max(a.x, b.x),
+        alg_max(a.y, b.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2clamp(vec2 a, vec2 lo, vec2 hi) {
     vec2 v = alg_vec2(
-        alg_clampf(a.x, lo.x, hi.x),
-        alg_clampf(a.y, lo.y, hi.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2clampf(vec2 a, float lo, float hi) {
-    vec2 v = alg_vec2(
-        alg_clampf(a.x, lo, hi),
-        alg_clampf(a.y, lo, hi)
+        alg_clamp(a.x, lo.x, hi.x),
+        alg_clamp(a.y, lo.y, hi.y)
     ); return (v);
 }
 
@@ -454,34 +397,12 @@ vec2 alg_vec2clampf(vec2 a, float lo, float hi) {
 
 vec2 alg_vec2lerp(vec2 a, vec2 b, float t) {
     vec2 v = alg_vec2(
-        alg_lerpf(a.x, b.x, t),
-        alg_lerpf(a.y, b.y, t)
-    ); return (v);
-}
-
-
-vec2 alg_vec2step(vec2 a, vec2 x) {
-    vec2 v = alg_vec2(
-        alg_step(a.x, x.x),
-        alg_step(a.y, x.y)
-    ); return (v);
-}
-
-
-vec2 alg_vec2smoothstep(vec2 e0, vec2 e1, vec2 x) {
-    vec2 v = alg_vec2(
-        alg_smoothstep(e0.x, e1.x, x.x),
-        alg_smoothstep(e0.y, e1.y, x.y)
+        alg_lerp(a.x, b.x, t),
+        alg_lerp(a.y, b.y, t)
     ); return (v);
 }
 
 /* Geometric operations */
-
-vec2 alg_vec2perp(vec2 a) {
-    vec2 v = alg_vec2(-a.x, a.x);
-    return (v);
-}
-
 
 vec2 alg_vec2reflect(vec2 a, vec2 n) {
     float dot = a.x * n.x + a.y * n.y;
@@ -503,16 +424,6 @@ vec2 alg_vec2refract(vec2 a, vec2 n, float eta) {
     }
 
     return (v);
-}
-
-
-vec2 alg_vec2rotate(vec2 a, float f) {
-    float s = sinf(f);
-    float c = cosf(f);
-    vec2  v = alg_vec2(
-        c * a.x - s * a.y,
-        s * a.x + c * a.y
-    ); return (v);
 }
 
 
