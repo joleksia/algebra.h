@@ -3,6 +3,8 @@
 #
 # include "./type/vec3.h"
 # include "./type/mat3.h"
+#
+# define alg_vec3_ptr(v) ((float *) &v.x)
 
 /* Properties */
 

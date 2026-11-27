@@ -4,6 +4,8 @@
 # include "./algebra-fwd.hpp"
 # include "./type/vec3.hpp"
 # include "./type/mat3.hpp"
+#
+# define alg_vec3_ptr(v) ((float *) &v.x)
 
 namespace alg {
 
