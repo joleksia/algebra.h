@@ -45,9 +45,6 @@ namespace alg {
 	mat4 neg<mat4>(mat4);
     
     template <>
-	mat4 transpose<mat4>(mat4);
-    
-    template <>
 	mat4 inv<mat4>(mat4);
 
     /* Scalar operations */
@@ -80,7 +77,7 @@ namespace alg {
 	mat4 scale<mat4>(vec4);
     
     template <>
-	mat4 translate<mat4>(vec3);
+	mat4 trans<mat4>(vec3);
     
     template <>
 	mat4 frust<mat4>(float, float, float, float, float, float);
@@ -160,10 +157,10 @@ namespace alg {
     /* Boolean expressions */
 
     inline bool operator == (mat4 a, mat4 b) {
-        return (fabsf(a.m00 - b.m00) < 1e-6f && fabsf(a.m01 - b.m01) < 1e-6f && fabsf(a.m02 - b.m02) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f &&
-                fabsf(a.m10 - b.m10) < 1e-6f && fabsf(a.m11 - b.m11) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f &&
-                fabsf(a.m20 - b.m20) < 1e-6f && fabsf(a.m21 - b.m21) < 1e-6f && fabsf(a.m22 - b.m22) < 1e-6f && fabsf(a.m22 - b.m22) < 1e-6f &&
-                fabsf(a.m30 - b.m30) < 1e-6f && fabsf(a.m31 - b.m31) < 1e-6f && fabsf(a.m32 - b.m32) < 1e-6f && fabsf(a.m32 - b.m32) < 1e-6f);
+        return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f && abs(a.m02 - b.m02) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
+                abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
+                abs(a.m20 - b.m20) < 1e-6f && abs(a.m21 - b.m21) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f &&
+                abs(a.m30 - b.m30) < 1e-6f && abs(a.m31 - b.m31) < 1e-6f && abs(a.m32 - b.m32) < 1e-6f && abs(a.m32 - b.m32) < 1e-6f);
     }
 
 
@@ -211,17 +208,6 @@ namespace alg {
         m.m10 = -a.m10; m.m11 = -a.m11; m.m12 = -a.m12; m.m13 = -a.m13;
         m.m20 = -a.m20; m.m21 = -a.m21; m.m22 = -a.m22; m.m23 = -a.m23;
         m.m30 = -a.m30; m.m31 = -a.m31; m.m32 = -a.m32; m.m33 = -a.m33;
-        return (m);
-	}
-   
-
-    template <>
-	mat4 transpose<mat4>(mat4 a) {
-        mat4 m = alg::init<mat4>(0.0);
-        m.m00 = a.m00; m.m01 = a.m10; m.m02 = a.m20; m.m03 = a.m30;
-        m.m10 = a.m01; m.m11 = a.m11; m.m12 = a.m21; m.m13 = a.m31;
-        m.m20 = a.m02; m.m21 = a.m12; m.m22 = a.m22; m.m23 = a.m32;
-        m.m30 = a.m03; m.m31 = a.m13; m.m32 = a.m23; m.m33 = a.m33;
         return (m);
 	}
    
@@ -343,13 +329,13 @@ namespace alg {
         mat4 m = alg::init<mat4>(1.0f);
         
         /* translate 'm' by 'pivot' */
-        m *= alg::translate<mat4>(pivot);
+        m *= alg::trans<mat4>(pivot);
     
         /* rotate 'm' by 'axis' */
         m *= alg::rotate<mat4>(axis, angle);
     
         /* translate 'm' back by 'pivot' */
-        m *= alg::translate<mat4>(pivot * -1.0f);
+        m *= alg::trans<mat4>(pivot * -1.0f);
         return (m);
     }
 
@@ -384,7 +370,7 @@ namespace alg {
    
 
     template <>
-	mat4 translate<mat4>(vec3 v) {
+	mat4 trans<mat4>(vec3 v) {
         mat4 m = alg::init<mat4>(0.0);
         m.m00 = 1.0f; m.m01 = 0.0f; m.m02 = 0.0f; m.m03 = 0.0f;
         m.m10 = 0.0f; m.m11 = 1.0f; m.m12 = 0.0f; m.m13 = 0.0f;

@@ -152,10 +152,10 @@ vec4 mat4mulv(mat4 a, vec4 b) {
 /* Boolean expressions */
 
 bool alg_mat4eq(mat4 a, mat4 b) {
-    return (fabsf(a.m00 - b.m00) < 1e-6f && fabsf(a.m01 - b.m01) < 1e-6f && fabsf(a.m02 - b.m02) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f &&
-            fabsf(a.m10 - b.m10) < 1e-6f && fabsf(a.m11 - b.m11) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f &&
-            fabsf(a.m20 - b.m20) < 1e-6f && fabsf(a.m21 - b.m21) < 1e-6f && fabsf(a.m22 - b.m22) < 1e-6f && fabsf(a.m22 - b.m22) < 1e-6f &&
-            fabsf(a.m30 - b.m30) < 1e-6f && fabsf(a.m31 - b.m31) < 1e-6f && fabsf(a.m32 - b.m32) < 1e-6f && fabsf(a.m32 - b.m32) < 1e-6f);
+    return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f && abs(a.m02 - b.m02) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
+            abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
+            abs(a.m20 - b.m20) < 1e-6f && abs(a.m21 - b.m21) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f &&
+            abs(a.m30 - b.m30) < 1e-6f && abs(a.m31 - b.m31) < 1e-6f && abs(a.m32 - b.m32) < 1e-6f && abs(a.m32 - b.m32) < 1e-6f);
 }
 
 

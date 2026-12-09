@@ -130,9 +130,9 @@ vec3 alg_mat3mulv(mat3 a, vec3 b) {
 /* Boolean expressions */
 
 bool alg_mat3eq(mat3 a, mat3 b) {
-    return (fabsf(a.m00 - b.m00) < 1e-6f && fabsf(a.m01 - b.m01) < 1e-6f && fabsf(a.m02 - b.m02) < 1e-6f &&
-            fabsf(a.m10 - b.m10) < 1e-6f && fabsf(a.m11 - b.m11) < 1e-6f && fabsf(a.m12 - b.m12) < 1e-6f &&
-            fabsf(a.m20 - b.m20) < 1e-6f && fabsf(a.m21 - b.m21) < 1e-6f && fabsf(a.m22 - b.m22) < 1e-6f);
+    return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f && abs(a.m02 - b.m02) < 1e-6f &&
+            abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
+            abs(a.m20 - b.m20) < 1e-6f && abs(a.m21 - b.m21) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f);
 }
 
 

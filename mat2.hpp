@@ -117,8 +117,8 @@ namespace alg {
     /* Boolean expressions */
 
     inline bool operator == (mat2 a, mat2 b) {
-        return (fabsf(a.m00 - b.m00) < 1e-6f && fabsf(a.m01 - b.m01) < 1e-6f &&
-                fabsf(a.m10 - b.m10) < 1e-6f && fabsf(a.m11 - b.m11) < 1e-6f);
+        return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f &&
+                abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f);
     }
 
 

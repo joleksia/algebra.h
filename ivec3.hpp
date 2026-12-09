@@ -460,9 +460,9 @@ namespace alg {
     template <>
 	ivec3 abs<ivec3>(ivec3 a) {
         ivec3 v = alg::init<ivec3>(
-            fabsf(a.x),
-            fabsf(a.y),
-            fabsf(a.z)
+            abs(a.x),
+            abs(a.y),
+            abs(a.z)
         ); return (v);
 	}
 

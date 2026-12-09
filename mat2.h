@@ -53,7 +53,6 @@ mat2 alg_mat2scale(vec2);
 # if !defined (_mat2_impl_h_)
 #  define _mat2_impl_h_ 1
 #
-#  include <math.h>
 #  include "vec2.h"
 
 /* Properties */
@@ -117,8 +116,8 @@ mat2 alg_mat2mulf(mat2 a, float f) {
 /* Boolean expressions */
 
 bool alg_mat2eq(mat2 a, mat2 b) {
-    return (fabsf(a.m00 - b.m00) < 1e-6f && fabsf(a.m01 - b.m01) < 1e-6f &&
-            fabsf(a.m10 - b.m10) < 1e-6f && fabsf(a.m11 - b.m11) < 1e-6f);
+    return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f &&
+            abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f);
 }
 
 
