@@ -1,7 +1,6 @@
 #if !defined (_ivec2_h_)
 # define _ivec2_h_ 1
 #
-# include <stdbool.h>
 # include "./type/ivec2.h"
 # include "./type/mat2.h"
 #
@@ -37,17 +36,17 @@ ivec2 alg_ivec2mulm(ivec2, mat2);
 
 /* Boolean expressions */
 
-bool alg_ivec2eq(ivec2, ivec2);
+int alg_ivec2eq(ivec2, ivec2);
 
-bool alg_ivec2ne(ivec2, ivec2);
+int alg_ivec2ne(ivec2, ivec2);
 
-bool alg_ivec2gt(ivec2, ivec2);
+int alg_ivec2gt(ivec2, ivec2);
 
-bool alg_ivec2ge(ivec2, ivec2);
+int alg_ivec2ge(ivec2, ivec2);
 
-bool alg_ivec2lt(ivec2, ivec2);
+int alg_ivec2lt(ivec2, ivec2);
 
-bool alg_ivec2le(ivec2, ivec2);
+int alg_ivec2le(ivec2, ivec2);
 
 /* Distance Operations */
 
@@ -97,8 +96,6 @@ float alg_ivec2angle(ivec2, ivec2);
 # if !defined (_ivec2_impl_h_)
 #  define _ivec2_impl_h_ 1
 #
-#  include <math.h>
-#  include <stdlib.h>
 #  include "utils.h"
 
 /* Properties */
@@ -208,37 +205,37 @@ ivec2 alg_ivec2mulm(ivec2 a, mat2 m) {
 
 /* Boolean expressions */
 
-bool alg_ivec2eq(ivec2 a, ivec2 b) {
+int alg_ivec2eq(ivec2 a, ivec2 b) {
     return (a.x == b.x &&
             a.y == b.y);
 }
 
 
-bool alg_ivec2ne(ivec2 a, ivec2 b) {
+int alg_ivec2ne(ivec2 a, ivec2 b) {
     return (a.x != b.x ||
             a.y != b.y);
 }
 
 
-bool alg_ivec2gt(ivec2 a, ivec2 b) {
+int alg_ivec2gt(ivec2 a, ivec2 b) {
     return (a.x > b.x ||
             a.y > b.y);
 }
 
 
-bool alg_ivec2ge(ivec2 a, ivec2 b) {
+int alg_ivec2ge(ivec2 a, ivec2 b) {
     return (a.x >= b.x ||
             a.y >= b.y);
 }
 
 
-bool alg_ivec2lt(ivec2 a, ivec2 b) {
+int alg_ivec2lt(ivec2 a, ivec2 b) {
     return (a.x < b.x ||
             a.y < b.y);
 }
 
 
-bool alg_ivec2le(ivec2 a, ivec2 b) {
+int alg_ivec2le(ivec2 a, ivec2 b) {
     return (a.x <= b.x ||
             a.y <= b.y);
 }
@@ -291,8 +288,8 @@ ivec2 alg_ivec2neg(ivec2 a) {
 
 ivec2 alg_ivec2abs(ivec2 a) {
     ivec2 v = alg_ivec2(
-        abs(a.x),
-        abs(a.y)
+        alg_abs(a.x),
+        alg_abs(a.y)
     ); return (v);
 }
 

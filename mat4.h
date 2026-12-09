@@ -1,7 +1,6 @@
-#if !defined (_mat4_h_)
-# define _mat4_h_ 1
+#if !defined (_algebra_mat4_h_)
+# define _algebra_mat4_h_ 1
 #
-# include <stdbool.h>
 # include "./type/vec3.h"
 # include "./type/vec4.h"
 # include "./type/mat4.h"
@@ -26,9 +25,9 @@ vec4 mat4mulv(mat4, vec4);
 
 /* Boolean expressions */
 
-bool alg_mat4eq(mat4, mat4);
+int alg_mat4eq(mat4, mat4);
 
-bool alg_mat4noeq(mat4, mat4);
+int alg_mat4noeq(mat4, mat4);
 
 /* Unary operations */
 
@@ -69,10 +68,9 @@ mat4 alg_mat4persp(float, float, float, float);
 #endif /* _mat4_h_ */
 #
 #if defined (ALGEBRA_IMPLEMENTATION)
-# if !defined (_mat4_impl_h_)
-#  define _mat4_impl_h_ 1
+# if !defined (_algebra_mat4_impl_h_)
+#  define _algebra_mat4_impl_h_ 1
 #
-#  include <math.h>
 #  include "vec3.h"
 #  include "vec4.h"
 #  include "mat3.h"
@@ -151,15 +149,15 @@ vec4 mat4mulv(mat4 a, vec4 b) {
 
 /* Boolean expressions */
 
-bool alg_mat4eq(mat4 a, mat4 b) {
-    return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f && abs(a.m02 - b.m02) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
-            abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f && abs(a.m12 - b.m12) < 1e-6f &&
-            abs(a.m20 - b.m20) < 1e-6f && abs(a.m21 - b.m21) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f && abs(a.m22 - b.m22) < 1e-6f &&
-            abs(a.m30 - b.m30) < 1e-6f && abs(a.m31 - b.m31) < 1e-6f && abs(a.m32 - b.m32) < 1e-6f && abs(a.m32 - b.m32) < 1e-6f);
+int alg_mat4eq(mat4 a, mat4 b) {
+    return (alg_abs(a.m00 - b.m00) < 1e-6f && alg_abs(a.m01 - b.m01) < 1e-6f && alg_abs(a.m02 - b.m02) < 1e-6f && alg_abs(a.m12 - b.m12) < 1e-6f &&
+            alg_abs(a.m10 - b.m10) < 1e-6f && alg_abs(a.m11 - b.m11) < 1e-6f && alg_abs(a.m12 - b.m12) < 1e-6f && alg_abs(a.m12 - b.m12) < 1e-6f &&
+            alg_abs(a.m20 - b.m20) < 1e-6f && alg_abs(a.m21 - b.m21) < 1e-6f && alg_abs(a.m22 - b.m22) < 1e-6f && alg_abs(a.m22 - b.m22) < 1e-6f &&
+            alg_abs(a.m30 - b.m30) < 1e-6f && alg_abs(a.m31 - b.m31) < 1e-6f && alg_abs(a.m32 - b.m32) < 1e-6f && alg_abs(a.m32 - b.m32) < 1e-6f);
 }
 
 
-bool alg_mat4noeq(mat4 a, mat4 b) {
+int alg_mat4noeq(mat4 a, mat4 b) {
     return (!alg_mat4eq(a, b));
 }
 

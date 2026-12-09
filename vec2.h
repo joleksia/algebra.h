@@ -1,7 +1,7 @@
 #if !defined (_vec2_h_)
 # define _vec2_h_ 1
 #
-# include <stdbool.h>
+# include <stdint.h>
 # include "./type/vec2.h"
 # include "./type/mat2.h"
 #
@@ -37,17 +37,17 @@ vec2 alg_vec2mulm(vec2, mat2);
 
 /* Boolean expressions */
 
-bool alg_vec2eq(vec2, vec2);
+int alg_vec2eq(vec2, vec2);
 
-bool alg_vec2ne(vec2, vec2);
+int alg_vec2ne(vec2, vec2);
 
-bool alg_vec2gt(vec2, vec2);
+int alg_vec2gt(vec2, vec2);
 
-bool alg_vec2ge(vec2, vec2);
+int alg_vec2ge(vec2, vec2);
 
-bool alg_vec2lt(vec2, vec2);
+int alg_vec2lt(vec2, vec2);
 
-bool alg_vec2le(vec2, vec2);
+int alg_vec2le(vec2, vec2);
 
 /* Distance Operations */
 
@@ -112,7 +112,6 @@ float alg_vec2angle(vec2, vec2);
 #  define _vec2_impl_h_ 1
 #
 #  include <math.h>
-#  include <stdlib.h>
 #  include "utils.h"
 
 /* Properties */
@@ -167,8 +166,8 @@ vec2 alg_vec2div(vec2 a, vec2 b) {
 
 vec2 alg_vec2mod(vec2 a, vec2 b) {
     vec2 v = alg_vec2(
-        a.x - b.x * floorf(a.x / b.x),
-        a.y - b.y * floorf(a.y / b.y)
+        a.x - b.x * alg_floor(a.x / b.x),
+        a.y - b.y * alg_floor(a.y / b.y)
     ); return (v);
 }
 
@@ -207,8 +206,8 @@ vec2 alg_vec2divs(vec2 a, float s) {
 
 vec2 alg_vec2mods(vec2 a, float s) {
     vec2 v = alg_vec2(
-        v.x = a.x - s * floorf(a.x / s),
-        v.y = a.y - s * floorf(a.y / s)
+        v.x = a.x - s * alg_floor(a.x / s),
+        v.y = a.y - s * alg_floor(a.y / s)
     ); return (v);
 }
 
@@ -222,37 +221,37 @@ vec2 alg_vec2mulm(vec2 a, mat2 m) {
 
 /* Boolean expressions */
 
-bool alg_vec2eq(vec2 a, vec2 b) {
-    return (fabsf(a.x - b.x) < 1e-6f &&
-            fabsf(a.y - b.y) < 1e-6f);
+int alg_vec2eq(vec2 a, vec2 b) {
+    return (alg_abs(a.x - b.x) < 1e-6f &&
+            alg_abs(a.y - b.y) < 1e-6f);
 }
 
 
-bool alg_vec2ne(vec2 a, vec2 b) {
-    return (fabsf(a.x - b.x) > 1e-6f ||
-            fabsf(a.y - b.y) > 1e-6f);
+int alg_vec2ne(vec2 a, vec2 b) {
+    return (alg_abs(a.x - b.x) > 1e-6f ||
+            alg_abs(a.y - b.y) > 1e-6f);
 }
 
 
-bool alg_vec2gt(vec2 a, vec2 b) {
+int alg_vec2gt(vec2 a, vec2 b) {
     return (a.x > b.x ||
             a.y > b.y);
 }
 
 
-bool alg_vec2ge(vec2 a, vec2 b) {
+int alg_vec2ge(vec2 a, vec2 b) {
     return (a.x >= b.x ||
             a.y >= b.y);
 }
 
 
-bool alg_vec2lt(vec2 a, vec2 b) {
+int alg_vec2lt(vec2 a, vec2 b) {
     return (a.x < b.x ||
             a.y < b.y);
 }
 
 
-bool alg_vec2le(vec2 a, vec2 b) {
+int alg_vec2le(vec2 a, vec2 b) {
     return (a.x <= b.x ||
             a.y <= b.y);
 }
@@ -315,8 +314,8 @@ vec2 alg_vec2neg(vec2 a) {
 
 vec2 alg_vec2abs(vec2 a) {
     vec2 v = alg_vec2(
-        fabsf(a.x),
-        fabsf(a.y)
+        alg_abs(a.x),
+        alg_abs(a.y)
     ); return (v);
 }
 
@@ -347,24 +346,24 @@ vec2 alg_vec2fract(vec2 a) {
 
 vec2 alg_vec2floor(vec2 a) {
     vec2 v = alg_vec2(
-        floorf(a.x),
-        floorf(a.y)
+        alg_floor(a.x),
+        alg_floor(a.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2ceil(vec2 a) {
     vec2 v = alg_vec2(
-        ceilf(a.x),
-        ceilf(a.y)
+        alg_ceil(a.x),
+        alg_ceil(a.y)
     ); return (v);
 }
 
 
 vec2 alg_vec2round(vec2 a) {
     vec2 v = alg_vec2(
-        roundf(a.x),
-        roundf(a.y)
+        alg_round(a.x),
+        alg_round(a.y)
     ); return (v);
 }
 

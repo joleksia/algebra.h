@@ -36,17 +36,17 @@ vec3 alg_vec3mulm(vec3, mat3);
 
 /* Boolean expressions */
 
-bool alg_vec3eq(vec3, vec3);
+int alg_vec3eq(vec3, vec3);
 
-bool alg_vec3ne(vec3, vec3);
+int alg_vec3ne(vec3, vec3);
 
-bool alg_vec3gt(vec3, vec3);
+int alg_vec3gt(vec3, vec3);
 
-bool alg_vec3ge(vec3, vec3);
+int alg_vec3ge(vec3, vec3);
 
-bool alg_vec3lt(vec3, vec3);
+int alg_vec3lt(vec3, vec3);
 
-bool alg_vec3le(vec3, vec3);
+int alg_vec3le(vec3, vec3);
 
 /* Distance operations */
 
@@ -114,7 +114,6 @@ float alg_vec3angle(vec3, vec3);
 # if !defined (_vec3_impl_h_)
 #  define _vec3_impl_h_ 1
 #
-#  include <math.h>
 #  include "utils.h"
 
 /* Properties */
@@ -229,42 +228,42 @@ vec3 alg_vec3mulm(vec3 a, mat3 m) {
 
 /* Boolean expressions */
 
-bool alg_vec3eq(vec3 a, vec3 b) {
+int alg_vec3eq(vec3 a, vec3 b) {
     return (fabsf(a.x - b.x) < 1e-6f &&
             fabsf(a.y - b.y) < 1e-6f &&
             fabsf(a.z - b.z) < 1e-6f);
 }
 
 
-bool alg_vec3ne(vec3 a, vec3 b) {
+int alg_vec3ne(vec3 a, vec3 b) {
     return (fabsf(a.x - b.x) > 1e-6f ||
             fabsf(a.y - b.y) > 1e-6f ||
             fabsf(a.z - b.z) > 1e-6f);
 }
 
 
-bool alg_vec3gt(vec3 a, vec3 b) {
+int alg_vec3gt(vec3 a, vec3 b) {
     return (a.x > b.x ||
             a.y > b.y ||
             a.z > b.z);
 }
 
 
-bool alg_vec3ge(vec3 a, vec3 b) {
+int alg_vec3ge(vec3 a, vec3 b) {
     return (a.x >= b.x ||
             a.y >= b.y ||
             a.z >= b.z);
 }
 
 
-bool alg_vec3lt(vec3 a, vec3 b) {
+int alg_vec3lt(vec3 a, vec3 b) {
     return (a.x < b.x ||
             a.y < b.y ||
             a.z < b.z);
 }
 
 
-bool alg_vec3le(vec3 a, vec3 b) {
+int alg_vec3le(vec3 a, vec3 b) {
     return (a.x <= b.x ||
             a.y <= b.y ||
             a.z <= b.z);

@@ -36,17 +36,17 @@ ivec3 alg_ivec3mulm(ivec3, mat3);
 
 /* Boolean expressions */
 
-bool alg_ivec3eq(ivec3, ivec3);
+int alg_ivec3eq(ivec3, ivec3);
 
-bool alg_ivec3ne(ivec3, ivec3);
+int alg_ivec3ne(ivec3, ivec3);
 
-bool alg_ivec3gt(ivec3, ivec3);
+int alg_ivec3gt(ivec3, ivec3);
 
-bool alg_ivec3ge(ivec3, ivec3);
+int alg_ivec3ge(ivec3, ivec3);
 
-bool alg_ivec3lt(ivec3, ivec3);
+int alg_ivec3lt(ivec3, ivec3);
 
-bool alg_ivec3le(ivec3, ivec3);
+int alg_ivec3le(ivec3, ivec3);
 
 /* Distance operations */
 
@@ -94,8 +94,6 @@ float alg_ivec3angle(ivec3, ivec3);
 # if !defined (_ivec3_impl_h_)
 #  define _ivec3_impl_h_ 1
 #
-#  include <math.h>
-#  include <stdlib.h>
 #  include "utils.h"
 
 /* Properties */
@@ -210,42 +208,42 @@ ivec3 alg_ivec3mulm(ivec3 a, mat3 m) {
 
 /* Boolean expressions */
 
-bool alg_ivec3eq(ivec3 a, ivec3 b) {
+int alg_ivec3eq(ivec3 a, ivec3 b) {
     return (a.x == b.x &&
             a.y == b.y &&
             a.z == b.z);
 }
 
 
-bool alg_ivec3ne(ivec3 a, ivec3 b) {
+int alg_ivec3ne(ivec3 a, ivec3 b) {
     return (a.x != b.x ||
             a.y != b.y ||
             a.z != b.z);
 }
 
 
-bool alg_ivec3gt(ivec3 a, ivec3 b) {
+int alg_ivec3gt(ivec3 a, ivec3 b) {
     return (a.x > b.x ||
             a.y > b.y ||
             a.z > b.z);
 }
 
 
-bool alg_ivec3ge(ivec3 a, ivec3 b) {
+int alg_ivec3ge(ivec3 a, ivec3 b) {
     return (a.x >= b.x ||
             a.y >= b.y ||
             a.z >= b.z);
 }
 
 
-bool alg_ivec3lt(ivec3 a, ivec3 b) {
+int alg_ivec3lt(ivec3 a, ivec3 b) {
     return (a.x < b.x ||
             a.y < b.y ||
             a.z < b.z);
 }
 
 
-bool alg_ivec3le(ivec3 a, ivec3 b) {
+int alg_ivec3le(ivec3 a, ivec3 b) {
     return (a.x <= b.x ||
             a.y <= b.y ||
             a.z <= b.z);
@@ -315,9 +313,9 @@ ivec3 alg_ivec3neg(ivec3 a) {
 
 ivec3 alg_ivec3abs(ivec3 a) {
     ivec3 v = alg_ivec3(
-        abs(a.x),
-        abs(a.y),
-        abs(a.z)
+        alg_abs(a.x),
+        alg_abs(a.y),
+        alg_abs(a.z)
     ); return (v);
 }
 

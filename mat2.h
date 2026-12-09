@@ -1,7 +1,6 @@
 #if !defined (_mat2_h_)
 # define _mat2_h_ 1
 #
-# include <stdbool.h>
 # include "./type/vec2.h"
 # include "./type/mat2.h"
 
@@ -25,9 +24,9 @@ mat2 alg_mat2mulf(mat2, float);
 
 /* Boolean expressions */
 
-bool alg_mat2eq(mat2, mat2);
+int alg_mat2eq(mat2, mat2);
 
-bool alg_mat2ne(mat2, mat2);
+int alg_mat2ne(mat2, mat2);
 
 /* Unary operations */
 
@@ -115,13 +114,13 @@ mat2 alg_mat2mulf(mat2 a, float f) {
 
 /* Boolean expressions */
 
-bool alg_mat2eq(mat2 a, mat2 b) {
-    return (abs(a.m00 - b.m00) < 1e-6f && abs(a.m01 - b.m01) < 1e-6f &&
-            abs(a.m10 - b.m10) < 1e-6f && abs(a.m11 - b.m11) < 1e-6f);
+int alg_mat2eq(mat2 a, mat2 b) {
+    return (alg_abs(a.m00 - b.m00) < 1e-6f && alg_abs(a.m01 - b.m01) < 1e-6f &&
+            alg_abs(a.m10 - b.m10) < 1e-6f && alg_abs(a.m11 - b.m11) < 1e-6f);
 }
 
 
-bool alg_mat2ne(mat2 a, mat2 b) {
+int alg_mat2ne(mat2 a, mat2 b) {
     return (!alg_mat2eq(a, b));
 }
 

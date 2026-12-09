@@ -36,17 +36,17 @@ ivec4 alg_ivec4mulm(ivec4, mat4);
 
 /* Boolean expressions */
 
-bool alg_ivec4eq(ivec4, ivec4);
+int alg_ivec4eq(ivec4, ivec4);
 
-bool alg_ivec4ne(ivec4, ivec4);
+int alg_ivec4ne(ivec4, ivec4);
 
-bool alg_ivec4gt(ivec4, ivec4);
+int alg_ivec4gt(ivec4, ivec4);
 
-bool alg_ivec4ge(ivec4, ivec4);
+int alg_ivec4ge(ivec4, ivec4);
 
-bool alg_ivec4lt(ivec4, ivec4);
+int alg_ivec4lt(ivec4, ivec4);
 
-bool alg_ivec4le(ivec4, ivec4);
+int alg_ivec4le(ivec4, ivec4);
 
 /* Distance operations */
 
@@ -96,8 +96,6 @@ float alg_ivec4angle(ivec4, ivec4);
 # if !defined (_ivec4_impl_h_)
 #  define _ivec4_impl_h_ 1
 #
-#  include <math.h>
-#  include <stdlib.h>
 #  include "utils.h"
 
 /* Properties */
@@ -224,7 +222,7 @@ ivec4 alg_ivec4mulm(ivec4 a, mat4 m) {
 
 /* Boolean expressions */
 
-bool alg_ivec4eq(ivec4 a, ivec4 b) {
+int alg_ivec4eq(ivec4 a, ivec4 b) {
     return (a.x == b.x &&
             a.y == b.y &&
             a.z == b.z &&
@@ -232,7 +230,7 @@ bool alg_ivec4eq(ivec4 a, ivec4 b) {
 }
 
 
-bool alg_ivec4ne(ivec4 a, ivec4 b) {
+int alg_ivec4ne(ivec4 a, ivec4 b) {
     return (a.x != b.x ||
             a.y != b.y ||
             a.z != b.z ||
@@ -240,7 +238,7 @@ bool alg_ivec4ne(ivec4 a, ivec4 b) {
 }
 
 
-bool alg_ivec4gt(ivec4 a, ivec4 b) {
+int alg_ivec4gt(ivec4 a, ivec4 b) {
     return (a.x > b.x ||
             a.y > b.y ||
             a.z > b.z ||
@@ -248,7 +246,7 @@ bool alg_ivec4gt(ivec4 a, ivec4 b) {
 }
 
 
-bool alg_ivec4ge(ivec4 a, ivec4 b) {
+int alg_ivec4ge(ivec4 a, ivec4 b) {
     return (a.x >= b.x ||
             a.y >= b.y ||
             a.z >= b.z ||
@@ -256,7 +254,7 @@ bool alg_ivec4ge(ivec4 a, ivec4 b) {
 }
 
 
-bool alg_ivec4lt(ivec4 a, ivec4 b) {
+int alg_ivec4lt(ivec4 a, ivec4 b) {
     return (a.x < b.x ||
             a.y < b.y ||
             a.z < b.z ||
@@ -264,7 +262,7 @@ bool alg_ivec4lt(ivec4 a, ivec4 b) {
 }
 
 
-bool alg_ivec4le(ivec4 a, ivec4 b) {
+int alg_ivec4le(ivec4 a, ivec4 b) {
     return (a.x <= b.x ||
             a.y <= b.y ||
             a.z <= b.z ||
@@ -349,10 +347,10 @@ ivec4 alg_ivec4neg(ivec4 a) {
 
 ivec4 alg_ivec4abs(ivec4 a) {
     ivec4 v = alg_ivec4(
-        abs(a.x),
-        abs(a.y),
-        abs(a.z),
-        abs(a.w)
+        alg_abs(a.x),
+        alg_abs(a.y),
+        alg_abs(a.z),
+        alg_abs(a.w)
     ); return (v);
 }
 
