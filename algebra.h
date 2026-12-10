@@ -1,9 +1,14 @@
 #if defined (__cplusplus)
 # pragma once
-#endif /* __cplusplus */
+#endif
 #
 #if !defined (_algebra_h_)
 # define _algebra_h_ 1
+#
+# include <math.h>
+#
+# include "./common.h"
+# include "./utils.h"
 #
 # include "./type/vec2.h"
 # include "./vec2.h"
@@ -32,6 +37,4 @@
 # include "./type/mat4.h"
 # include "./mat4.h"
 #
-# include "./utils.h"
-#
-#endif /* _algebra_h_ */
+#endif
