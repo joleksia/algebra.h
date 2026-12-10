@@ -3,6 +3,7 @@
 
 /* 'vec3' : IEEE-754 floating-point 3D-vector
  * 
+ * Layout: 
  *  [ x ]
  *  [ y ]
  *  [ z ]

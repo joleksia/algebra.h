@@ -3,6 +3,7 @@
 
 /* 'vec2' : IEEE-754 floating-point 2D-vector
  * 
+ * Layout: 
  *  [ x ]
  *  [ y ]
  *

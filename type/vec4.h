@@ -1,8 +1,9 @@
 #if !defined (_algebra_type_vec4_h_)
 # define _algebra_type_vec4_h_ 1
 
-/* 'vec4' : 4D-vector
- * 
+/* 'vec4' : IEEE-754 floating-point 4D-vector
+ *
+ * Layout: 
  *  [ x ]
  *  [ y ]
  *  [ z ]
