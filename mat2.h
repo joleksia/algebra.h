@@ -1,16 +1,12 @@
-#if !defined (_mat2_h_)
-# define _mat2_h_ 1
+#if !defined (_algebra_mat2_h_)
+# define _algebra_mat2_h_ 1
 #
 # include "./type/vec2.h"
 # include "./type/mat2.h"
 
-/* Properties */
-
 mat2 alg_mat2(float);
 
 mat2 alg_mat2init(float);
-
-/* Math operations */
 
 mat2 alg_mat2add(mat2, mat2);
 
@@ -22,56 +18,32 @@ mat2 alg_mat2mulf(mat2, float);
 
  vec2 mat2mulv(mat2, vec2);
 
-/* Boolean expressions */
-
 int alg_mat2eq(mat2, mat2);
 
 int alg_mat2ne(mat2, mat2);
-
-/* Unary operations */
-
-mat2 alg_mat2neg(mat2);
-
-mat2 alg_mat2inv(mat2);
-
-/* Scalar operations */
 
 float alg_mat2det(mat2);
 
 float alg_mat2trace(mat2);
 
-/* Construction */
-
 mat2 alg_mat2rotate(float);
 
-mat2 alg_mat2scale(vec2);
+#endif
 
-#endif /* _mat2_h_ */
+#if defined (ALGEBRA_IMPLEMENTATION) ||\
+    defined (ALGEBRA_MAT2_IMPLEMENTATION)
+# if !defined (_algebra_mat2_impl_h_)
+#  define _algebra_mat2_impl_h_ 1
 #
-#if defined (ALGEBRA_IMPLEMENTATION)
-# if !defined (_mat2_impl_h_)
-#  define _mat2_impl_h_ 1
-#
-#  include "vec2.h"
-
-/* Properties */
+#  include "./algebra.h"
 
 mat2 alg_mat2(float s) {
     mat2 m;
-    m.m00 = 1.0f * s; m.m01 = 0.0f;
-    m.m10 = 0.0f;     m.m11 = 1.0f * s;
+    m.m00 = 1.0 * s; m.m01 = 0.0;
+    m.m10 = 0.0;     m.m11 = 1.0 * s;
     return (m);
 }
 
-
-mat2 alg_mat2init(float s) {
-    mat2 m;
-    m.m00 = 1.0f * s; m.m01 = 0.0f;
-    m.m10 = 0.0f;     m.m11 = 1.0f * s;
-    return (m);
-}
-
-/* Math operations */
 
 mat2 alg_mat2add(mat2 a, mat2 b) {
     mat2 m = alg_mat2(0.0);
@@ -97,58 +69,32 @@ mat2 alg_mat2mul(mat2 a, mat2 b) {
 }
 
 
-mat2 alg_mat2mulf(mat2 a, float f) {
+mat2 alg_mat2mulf(mat2 a, float s) {
     mat2 m = alg_mat2(0.0);
-    m.m00 = a.m00 * f; m.m01 = a.m01 * f;
-    m.m10 = a.m10 * f; m.m11 = a.m11 * f;
+    m.m00 = a.m00 * s; m.m01 = a.m01 * s;
+    m.m10 = a.m10 * s; m.m11 = a.m11 * s;
     return (m);
 }
 
 
  vec2 mat2mulv(mat2 a, vec2 b) {
-    vec2 v = alg_vec2(
-        a.m00 * b.x + a.m10 * b.y,
-        a.m01 * b.x + a.m11 * b.y
-    ); return (v);
+    vec2 v = alg_vec2(a.m00 * b.x + a.m10 * b.y,
+                      a.m01 * b.x + a.m11 * b.y);
+    return (v);
 }
 
-/* Boolean expressions */
 
 int alg_mat2eq(mat2 a, mat2 b) {
-    return (alg_abs(a.m00 - b.m00) < 1e-6f && alg_abs(a.m01 - b.m01) < 1e-6f &&
-            alg_abs(a.m10 - b.m10) < 1e-6f && alg_abs(a.m11 - b.m11) < 1e-6f);
+    return (alg_eq(a.m00, b.m00) && alg_eq(a.m01, b.m01) &&
+            alg_eq(a.m10, b.m10) && alg_eq(a.m11, b.m11));
 }
 
 
 int alg_mat2ne(mat2 a, mat2 b) {
-    return (!alg_mat2eq(a, b));
+    return (alg_ne(a.m00, b.m00) || alg_ne(a.m01, b.m01) ||
+            alg_ne(a.m10, b.m10) || alg_ne(a.m11, b.m11));
 }
 
-/* Unary operations */
-
-mat2 alg_mat2neg(mat2 a) {
-    mat2 m = alg_mat2(0.0);
-    m.m00 = -a.m00; m.m01 = -a.m01;
-    m.m10 = -a.m10; m.m11 = -a.m11;
-    return (m);
-}
-
-
-mat2 alg_mat2inv(mat2 a) {
-    float det = alg_mat2det(a);
-    if (det == 0.0f) {
-        return (alg_mat2(0.0));
-    } else {
-        det = 1.0f / det;
-    }
-
-    mat2 m = alg_mat2(0.0);
-    m.m00 =  a.m11 * det; m.m01 = -a.m01 * det;
-    m.m10 = -a.m10 * det; m.m11 =  a.m00 * det;
-    return (m);
-}
-
-/* Scalar operations */
 
 float alg_mat2det(mat2 m) {
     return (m.m00 * m.m11 - m.m10 * m.m01);
@@ -171,11 +117,11 @@ mat2 alg_mat2rotate(float angle) {
 
 
 mat2 alg_mat2scale(vec2 s) {
-    mat2 m = alg_mat2(0.0);
-    m.m00 = s.x;  m.m01 = 0.0f;
-    m.m10 = 0.0f; m.m11 = s.y;
+    mat2 m = alg_mat2(1.0);
+    m.m00 = s.x;
+    m.m11 = s.y;
     return (m);
 }
 
-# endif /* _mat2_impl_h_ */
-#endif /* ALGEBRA_IMPLEMENTATION */
+# endif
+#endif

@@ -1,16 +1,11 @@
-#if !defined (_mat3_h_)
-# define _mat3_h_ 1
+#if !defined (_algebra_mat3_h_)
+# define _algebra_mat3_h_ 1
 #
+# include "./type/vec2.h"
 # include "./type/vec3.h"
 # include "./type/mat3.h"
 
-/* Properties */
-
 mat3 alg_mat3(float);
-
-mat3 alg_mat3init(float);
-
-/* Math operations */
 
 mat3 alg_mat3add(mat3, mat3);
 
@@ -22,64 +17,37 @@ mat3 alg_mat3mulf(mat3, float);
 
 vec3 alg_mat3mulv(mat3, vec3);
 
-/* Boolean expressions */
-
 int alg_mat3eq(mat3, mat3);
 
 int alg_mat3ne(mat3, mat3);
-
-/* Unary operations */
-
-mat3 alg_mat3neg(mat3);
-
-mat3 alg_mat3inv(mat3);
-
-/* Scalar operations */
 
 float alg_mat3det(mat3);
 
 float alg_mat3trace(mat3);
 
-/* Construction */
-
-mat3 alg_mat3rotatex(float);
-
-mat3 alg_mat3rotatey(float);
-
-mat3 alg_mat3rotatez(float);
+mat3 alg_mat3trans(vec2, float);
 
 mat3 alg_mat3rotate(vec3, float);
 
 mat3 alg_mat3scale(vec3);
 
-#endif /* _mat3_h_ */
-#
-#if defined (ALGEBRA_IMPLEMENTATION)
-# if !defined (_mat3_impl_h_)
-#  define _mat3_impl_h_ 1
-#
-#  include "vec3.h"
+#endif
 
-/* Properties */
+#if defined (ALGEBRA_IMPLEMENTATION) ||\
+    defined (ALGEBRA_MAT3_IMPLEMENTATION)
+# if !defined (_algebra_mat3_impl_h_)
+#  define _algebra_mat3_impl_h_ 1
+#
+#  include "./algebra.h"
 
 mat3 alg_mat3(float s) {
     mat3 m;
-    m.m00 = 1.0f * s; m.m01 = 0.0f;     m.m02 = 0.0f;
-    m.m10 = 0.0f;     m.m11 = 1.0f * s; m.m12 = 0.0f;
-    m.m20 = 0.0f;     m.m21 = 0.0f;     m.m22 = 1.0f * s;
+    m.m00 = 1.0 * s; m.m01 = 0.0;     m.m02 = 0.0;
+    m.m10 = 0.0;     m.m11 = 1.0 * s; m.m12 = 0.0;
+    m.m20 = 0.0;     m.m21 = 0.0;     m.m22 = 1.0 * s;
     return (m);
 }
 
-
-mat3 alg_mat3init(float s) {
-    mat3 m;
-    m.m00 = 1.0f * s; m.m01 = 0.0f;     m.m02 = 0.0f;
-    m.m10 = 0.0f;     m.m11 = 1.0f * s; m.m12 = 0.0f;
-    m.m20 = 0.0f;     m.m21 = 0.0f;     m.m22 = 1.0f * s;
-    return (m);
-}
-
-/* Math operations */
 
 mat3 alg_mat3add(mat3 a, mat3 b) {
     mat3 m = alg_mat3(0.0);
@@ -108,63 +76,36 @@ mat3 alg_mat3mul(mat3 a, mat3 b) {
 }
 
 
-mat3 alg_mat3mulf(mat3 a, float f) {
+mat3 alg_mat3muls(mat3 a, float s) {
     mat3 m = alg_mat3(0.0);
-    m.m00 = a.m00 * f; m.m01 = a.m01 * f; m.m02 = a.m02 * f;
-    m.m10 = a.m10 * f; m.m11 = a.m11 * f; m.m12 = a.m12 * f;
-    m.m20 = a.m20 * f; m.m21 = a.m21 * f; m.m22 = a.m22 * f;
+    m.m00 = a.m00 * s; m.m01 = a.m01 * s; m.m02 = a.m02 * s;
+    m.m10 = a.m10 * s; m.m11 = a.m11 * s; m.m12 = a.m12 * s;
+    m.m20 = a.m20 * s; m.m21 = a.m21 * s; m.m22 = a.m22 * s;
     return (m);
 }
 
 
 vec3 alg_mat3mulv(mat3 a, vec3 b) {
-    vec3 v = alg_vec3(
-        a.m00 * b.x + a.m10 * b.y + a.m20 * b.z,
-        a.m01 * b.x + a.m11 * b.y + a.m21 * b.z,
-        a.m02 * b.x + a.m12 * b.y + a.m22 * b.z
-    ); return (v);
+    vec3 v = alg_vec3(a.m00 * b.x + a.m10 * b.y + a.m20 * b.z,
+                      a.m01 * b.x + a.m11 * b.y + a.m21 * b.z,
+                      a.m02 * b.x + a.m12 * b.y + a.m22 * b.z);
+    return (v);
 }
 
-/* Boolean expressions */
 
 int alg_mat3eq(mat3 a, mat3 b) {
-    return (alg_abs(a.m00 - b.m00) < 1e-6f && alg_abs(a.m01 - b.m01) < 1e-6f && alg_abs(a.m02 - b.m02) < 1e-6f &&
-            alg_abs(a.m10 - b.m10) < 1e-6f && alg_abs(a.m11 - b.m11) < 1e-6f && alg_abs(a.m12 - b.m12) < 1e-6f &&
-            alg_abs(a.m20 - b.m20) < 1e-6f && alg_abs(a.m21 - b.m21) < 1e-6f && alg_abs(a.m22 - b.m22) < 1e-6f);
+    return (alg_eq(a.m00, b.m00) && alg_eq(a.m01, b.m01) && alg_eq(a.m02, b.m02) &&
+            alg_eq(a.m10, b.m10) && alg_eq(a.m11, b.m11) && alg_eq(a.m12, b.m12) &&
+            alg_eq(a.m20, b.m20) && alg_eq(a.m21, b.m21) && alg_eq(a.m22, b.m22));
 }
 
 
 int alg_mat3ne(mat3 a, mat3 b) {
-    return (!alg_mat3eq(a, b));
+    return (alg_ne(a.m00, b.m00) || alg_ne(a.m01, b.m01) || alg_ne(a.m02, b.m02) ||
+            alg_ne(a.m10, b.m10) || alg_ne(a.m11, b.m11) || alg_ne(a.m12, b.m12) ||
+            alg_ne(a.m20, b.m20) || alg_ne(a.m21, b.m21) || alg_ne(a.m22, b.m22));
 }
 
-/* Unary operations */
-
-mat3 alg_mat3neg(mat3 a) {
-    mat3 m = alg_mat3(0.0);
-    m.m00 = -a.m00; m.m01 = -a.m01; m.m02 = -a.m02;
-    m.m10 = -a.m10; m.m11 = -a.m11; m.m12 = -a.m12;
-    m.m20 = -a.m20; m.m21 = -a.m21; m.m22 = -a.m22;
-    return (m);
-}
-
-
-mat3 alg_mat3inv(mat3 a) {
-    float det = alg_mat3det(a);
-    if (det == 0.0f) {
-        return (alg_mat3(0.0));
-    } else {
-        det = 1.0f / det;
-    }
-
-    mat3 m = alg_mat3(0.0);
-    m.m00 =  (a.m11 * a.m22 - a.m21 * a.m12) * det; m.m01 = -(a.m01 * a.m22 - a.m21 * a.m02) * det; m.m02 =  (a.m01 * a.m12 - a.m11 * a.m02) * det;
-    m.m10 = -(a.m10 * a.m22 - a.m20 * a.m12) * det; m.m11 =  (a.m00 * a.m22 - a.m20 * a.m02) * det; m.m12 = -(a.m00 * a.m12 - a.m10 * a.m02) * det;
-    m.m20 =  (a.m10 * a.m21 - a.m20 * a.m11) * det; m.m21 = -(a.m00 * a.m21 - a.m20 * a.m01) * det; m.m22 =  (a.m00 * a.m11 - a.m10 * a.m01) * det;
-    return (m);
-}
-
-/* Scalar operations */
 
 float alg_mat3det(mat3 m) {
     return (m.m00 * (m.m11 * m.m22 - m.m21 * m.m12) -
@@ -177,48 +118,11 @@ float alg_mat3trace(mat3 m) {
     return (m.m00 + m.m11 + m.m22);
 }
 
-/* Construction */
-
-mat3 alg_mat3rotatex(float angle) {
-    float c = cosf(angle);
-    float s = sinf(angle);
-
-    mat3 m = alg_mat3(0.0);
-    m.m00 = 1.0f; m.m01 = 0.0f; m.m02 = 0.0f;
-    m.m10 = 0.0f; m.m11 =    c; m.m12 =    s;
-    m.m20 = 0.0f; m.m21 =   -s; m.m22 =    c;
-    return (m);
-}
-
-
-mat3 alg_mat3rotatey(float angle) {
-    float c = cosf(angle);
-    float s = sinf(angle);
-
-    mat3 m = alg_mat3(0.0);
-    m.m00 =    c; m.m01 = 0.0f; m.m02 =   -s;
-    m.m10 = 0.0f; m.m11 = 1.0f; m.m12 = 0.0f;
-    m.m20 =    s; m.m21 = 0.0f; m.m22 =    c;
-    return (m);
-}
-
-
-mat3 alg_mat3rotatez(float angle) {
-    float c = cosf(angle);
-    float s = sinf(angle);
-
-    mat3 m = alg_mat3(0.0);
-    m.m00 =    c; m.m01 =    s; m.m02 = 0.0f;
-    m.m10 =   -s; m.m11 =    c; m.m12 = 0.0f;
-    m.m20 = 0.0f; m.m21 = 0.0f; m.m22 = 1.0f;
-    return (m);
-}
-
 
 mat3 alg_mat3rotate(vec3 axis, float angle) {
     float c   = cosf(angle);
     float s   = sinf(angle);
-    float t   = 1.0f - c;
+    float t   = 1.0 - c;
     vec3  n   = alg_vec3norm(axis);
 
     mat3 m = alg_mat3(0.0);
@@ -230,12 +134,12 @@ mat3 alg_mat3rotate(vec3 axis, float angle) {
 
 
 mat3 alg_mat3scale(vec3 s) {
-    mat3 m = alg_mat3(0.0);
-    m.m00 = s.x;  m.m01 = 0.0f; m.m02 = 0.0f;
-    m.m10 = 0.0f; m.m11 = s.y;  m.m12 = 0.0f;
-    m.m20 = 0.0f; m.m21 = 0.0f; m.m22 = s.z;
+    mat3 m = alg_mat3(1.0);
+    m.m00 = s.x;
+    m.m11 = s.y;
+    m.m22 = s.z;
     return (m);
 }
 
-# endif /* _mat3_impl_h_ */
-#endif /* ALGEBRA_IMPLEMENTATION */
+# endif
+#endif
