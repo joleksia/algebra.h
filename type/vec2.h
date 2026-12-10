@@ -1,5 +1,12 @@
-#if !defined (_type_vec2_h_)
-# define _type_vec2_h_ 1
+#if !defined (_algebra_type_vec2_h_)
+# define _algebra_type_vec2_h_ 1
+
+/* 'vec2' : IEEE-754 floating-point 2D-vector
+ * 
+ *  [ x ]
+ *  [ y ]
+ *
+ * */
 
 typedef struct vec2 vec2;
 
@@ -8,4 +15,4 @@ struct vec2 {
     float y;
 };
 
-#endif /* _type_vec2_h_ */
+#endif

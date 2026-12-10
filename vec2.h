@@ -58,6 +58,12 @@ vec2 alg_vec2norm(vec2);
 
 vec2 alg_vec2abs(vec2);
 
+vec2 alg_vec2sqrt(vec2);
+
+vec2 alg_vec2pow(vec2, vec2);
+
+vec2 alg_vec2pows(vec2, float);
+
 vec2 alg_vec2fract(vec2);
 
 vec2 alg_vec2floor(vec2);
@@ -76,7 +82,7 @@ vec2 alg_vec2lerp(vec2, vec2, float);
 
 float alg_vec2angle(vec2, vec2);
 
-int alg_vec2swap(vec2 *, vec2 *);
+void alg_vec2swap(vec2 *, vec2 *);
 
 #endif
 
@@ -271,6 +277,20 @@ vec2 alg_vec2sqrt(vec2 a) {
 }
 
 
+vec2 alg_vec2pow(vec2 a, vec2 b) {
+    vec2 v = alg_vec2(powf(a.x, b.x),
+                      powf(a.y, b.y));
+    return (v);
+}
+
+
+vec2 alg_vec2pows(vec2 a, float s) {
+    vec2 v = alg_vec2(powf(a.x, s),
+                      powf(a.y, s));
+    return (v);
+}
+
+
 vec2 alg_vec2fract(vec2 a) {
     vec2 v = alg_vec2(alg_fract(a.x),
                       alg_fract(a.y));
@@ -331,6 +351,13 @@ float alg_vec2angle(vec2 a, vec2 b) {
     float dot = alg_vec2dot(a, b); 
     float det = alg_vec2det(a, b);
     return (atan2f(det, dot));
+}
+
+
+void alg_vec2swap(vec2 *a, vec2 *b) {
+    vec2 tmp = *a;
+    *a = *b;
+    *b = tmp;
 }
 
 # endif
