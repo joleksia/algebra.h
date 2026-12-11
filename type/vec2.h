@@ -1,13 +1,12 @@
 #if !defined (_algebra_type_vec2_h_)
 # define _algebra_type_vec2_h_ 1
 
-/* 'vec2' : IEEE-754 floating-point 2D-vector
+/**
+ * \struct vec2
+ * \brief IEEE-754 floating-point 2D-vector.
  * 
- * Layout: 
- *  [ x ]
- *  [ y ]
- *
- * */
+ * \f[\vec V = \begin{bmatrix} x \\ y \end{bmatrix}\f] 
+ */
 
 typedef struct vec2 vec2;
 

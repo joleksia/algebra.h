@@ -1,5 +1,12 @@
-#if !defined (_type_ivec4_h_)
-# define _type_ivec4_h_ 1
+#if !defined (_algebra_type_ivec4_h_)
+# define _algebra_type_ivec4_h_ 1
+
+/**
+ * \struct ivec4
+ * \brief 32-bit signed-integer 4D-vector.
+ * 
+ * \f[\vec V = \begin{bmatrix} x \\ y \\ z \\ w\end{bmatrix}\f] 
+ */
 
 typedef struct ivec4 ivec4;
 
@@ -10,4 +17,4 @@ struct ivec4 {
     int w;
 };
 
-#endif /* _type_ivec4_h_ */
+#endif

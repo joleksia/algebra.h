@@ -1,5 +1,12 @@
-#if !defined (_type_ivec3_h_)
-# define _type_ivec3_h_ 1
+#if !defined (_algebra_type_ivec3_h_)
+# define _algebra_type_ivec3_h_ 1
+
+/**
+ * \struct ivec3
+ * \brief 32-bit signed-integer 3D-vector.
+ * 
+ * \f[\vec V = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f] 
+ */
 
 typedef struct ivec3 ivec3;
 
@@ -9,4 +16,4 @@ struct ivec3 {
     int z;
 };
 
-#endif /* _type_ivec3_h_ */
+#endif
