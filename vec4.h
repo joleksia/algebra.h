@@ -532,6 +532,24 @@ vec4 alg_vec4max(vec4 a, vec4 b);
  * \memberof vec4
  */
 vec4 alg_vec4clamp(vec4 a, vec4 lo, vec4 hi);
+
+/**
+ * \f[\vec a = \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix}\f]
+ * \f[\vec b = \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix}\f]
+ * \f[\vec v = \vec a + t(\vec b - \vec a) =
+ *             \begin{bmatrix} a_x + t(b_x - a_x) \\
+ *                             a_y + t(b_y - a_y) \\
+ *                             a_z + t(b_z - a_z) \\
+ *                             a_w + t(b_w - a_w)  \end{bmatrix}\f]
+ *
+ * \param[in] a 4D-vector parameter.
+ * \param[in] b 4D-vector parameter.
+ * \param[in] t Interpolation factor.
+ * \return 4D-vector interpolated between `a` and `b` vectors by `t` factor.
+ *
+ * \memberof vec4
+ */
+vec4 alg_vec4lerp(vec4 a, vec4 b, float t);
  
 /**
  * \f[\vec a = \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix}\f]
