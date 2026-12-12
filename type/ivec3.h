@@ -5,7 +5,9 @@
  * \struct ivec3
  * \brief 32-bit signed-integer 3D-vector.
  * 
- * \f[\vec V = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f] 
+ * \f[\vec V = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f]
+ *
+ * \memberof ivec3
  */
 
 typedef struct ivec3 ivec3;
