@@ -443,20 +443,6 @@ vec4 alg_vec4pows(vec4 a, float s);
  
 /**
  * \f[\vec a = \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix}\f]
- * \f[\vec v = \begin{bmatrix} a_x - \lfloor a_x \rfloor \\
- *                             a_y - \lfloor a_y \rfloor \\
- *                             a_z - \lfloor a_z \rfloor \\
- *                             a_w - \lfloor a_w \rfloor  \end{bmatrix}\f]
- *
- * \param[in] a 4D-vector parameter.
- * \return 4D-vector of `a` components, fractional parts.
- *
- * \memberof vec4
- */
-vec4 alg_vec4fract(vec4 a);
- 
-/**
- * \f[\vec a = \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix}\f]
  * \f[\vec v = \begin{bmatrix} \lfloor a_x \rfloor \\
  *                             \lfloor a_y \rfloor \\
  *                             \lfloor a_z \rfloor \\
