@@ -572,7 +572,9 @@ void alg_vec4swap(vec4 *a, vec4 *b);
 # if !defined (_algebra_vec4_impl_h_)
 #  define _algebra_vec4_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./utils.h"
+#  include "./mat4.h"
  
 vec4 alg_vec4(float x, float y, float z, float w) {
     vec4 v;

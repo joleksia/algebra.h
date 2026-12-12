@@ -8,7 +8,6 @@
 # include <math.h>
 #
 # include "./common.h"
-# include "./utils.h"
 #
 # include "./type/vec2.h"
 # include "./vec2.h"
@@ -36,5 +35,8 @@
 #
 # include "./type/mat4.h"
 # include "./mat4.h"
+#
+# include "./project.h"
+# include "./utils.h"
 #
 #endif

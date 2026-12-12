@@ -55,10 +55,10 @@ mat4 alg_lookat(vec3 position, vec3 target, vec3 up) {
 
     /* 'l' : unit-length 'left' vector */
     vec3 l = alg_vec3cross(f, up);
-         l = alg_vec3norm(s);
+         l = alg_vec3norm(l);
 
     /* 'u' : unit-length 'up' vector */
-    vec3 u = alg_vec3cross(s, f);
+    vec3 u = alg_vec3cross(l, f);
 
     /* 'm' : result matrix */
     mat4 m = alg_mat4(1.0);
@@ -139,7 +139,7 @@ mat4 alg_ortho_default(void) {
     /* run 'alg_ortho' */
     return (alg_ortho(-1.0, 1.0,
                       -1.0, 1.0,
-                      -1.0, 1.0);
+                      -1.0, 1.0));
 }
 
 
@@ -149,29 +149,29 @@ mat4 alg_ortho_aabb(vec3 aabb[2]) {
     aabb[1].z *= -1.0;
 
     /* run 'alg_ortho' */
-    return (alg_ortho(aabb[0].x, aabb[1].x
+    return (alg_ortho(aabb[0].x, aabb[1].x,
                       aabb[0].y, aabb[1].y,
-                      aabb[0].z, aabb[1].z);
+                      aabb[0].z, aabb[1].z));
 }
 
 
 float alg_perps_fovy(mat4 persp) {
-    return (2.0 * atan2(1.0 / persp.m11));
+    return (2.0 * atan2(1.0, persp.m11));
 }
 
 
 float alg_perps_fovy_rad(mat4 persp) {
-    return (2.0 * atan2(1.0 / persp.m11));
+    return (2.0 * atan2(1.0, persp.m11));
 }
 
 
 float alg_perps_fovy_deg(mat4 persp) {
-    return (alg_rad2deg(2.0 * atan2(1.0 / persp.m11)));
+    return (alg_rad2deg(2.0 * atan2(1.0, persp.m11)));
 }
 
 
 float alg_perps_aspect(mat4 persp) {
-    return (m.m11 / m.m00);
+    return (persp.m11 / persp.m00);
 }
 
 

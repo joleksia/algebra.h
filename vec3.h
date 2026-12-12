@@ -544,7 +544,9 @@ void alg_vec3swap(vec3 *a, vec3 *b);
 # if !defined (_algebra_vec3_impl_h_)
 #  define _algebra_vec3_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./utils.h"
+#  include "./mat3.h"
  
 vec3 alg_vec3(float x, float y, float z) {
     vec3 v;

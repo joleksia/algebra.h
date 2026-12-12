@@ -549,7 +549,9 @@ void alg_ivec4swap(ivec4 *a, ivec4 *b);
 # if !defined (_algebra_ivec4_impl_h_)
 #  define _algebra_ivec4_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./utils.h"
+#  include "./mat4.h"
  
 ivec4 alg_ivec4(int x, int y, int z, int w) {
     ivec4 v;

@@ -454,7 +454,9 @@ void alg_ivec2swap(ivec2 *a, ivec2 *b);
 # if !defined (_algebra_ivec2_impl_h_)
 #  define _algebra_ivec2_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./utils.h"
+#  include "./mat2.h"
  
 ivec2 alg_ivec2(int x, int y) {
     ivec2 v;
