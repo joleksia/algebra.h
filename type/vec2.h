@@ -6,6 +6,8 @@
  * \brief IEEE-754 floating-point 2D-vector.
  * 
  * \f[\vec V = \begin{bmatrix} x \\ y \end{bmatrix}\f] 
+ *
+ * \memberof vec2
  */
 
 typedef struct vec2 vec2;
