@@ -488,15 +488,15 @@ ivec2 alg_ivec2mul(ivec2 a, ivec2 b) {
  
  
 ivec2 alg_ivec2div(ivec2 a, ivec2 b) {
-    ivec2 v = alg_ivec2(a.x / b.x,
-                        a.y / b.y);
+    ivec2 v = alg_ivec2(b.x != 0 ? a.x / b.x : 0,
+                        b.y != 0 ? a.y / b.y : 0);
     return (v);
 }
  
  
 ivec2 alg_ivec2mod(ivec2 a, ivec2 b) {
-    ivec2 v = alg_ivec2(a.x % b.x,
-                        a.y % b.y);
+    ivec2 v = alg_ivec2(b.x != 0 ? a.x % b.x : 0,
+                        b.y != 0 ? a.y % b.y : 0);
     return (v);
 }
  
@@ -523,15 +523,15 @@ ivec2 alg_ivec2muls(ivec2 a, int s) {
  
  
 ivec2 alg_ivec2divs(ivec2 a, int s) {
-    ivec2 v = alg_ivec2(a.x / s,
-                        a.y / s);
+    ivec2 v = alg_ivec2(s != 0 ? a.x / s : 0,
+                        s != 0 ? a.y / s : 0);
     return (v);
 }
  
  
 ivec2 alg_ivec2mods(ivec2 a, int s) {
-    ivec2 v = alg_ivec2(a.x % s,
-                        a.y % s);
+    ivec2 v = alg_ivec2(s != 0 ? a.x % s : 0,
+                        s != 0 ? a.y % s : 0);
     return (v);
 }
  

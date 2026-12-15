@@ -580,15 +580,15 @@ vec2 alg_vec2mul(vec2 a, vec2 b) {
 
 
 vec2 alg_vec2div(vec2 a, vec2 b) {
-    vec2 v = alg_vec2(a.x / b.x,
-                      a.y / b.y);
+    vec2 v = alg_vec2(alg_ne(b.x, 0.0) ? a.x / b.x : 0.0,
+                      alg_ne(b.y, 0.0) ? a.y / b.y : 0.0);
     return (v);
 }
 
 
 vec2 alg_vec2mod(vec2 a, vec2 b) {
-    vec2 v = alg_vec2(a.x - b.x * alg_floor(a.x / b.x),
-                      a.y - b.y * alg_floor(a.y / b.y));
+    vec2 v = alg_vec2(alg_ne(b.x, 0.0) ? a.x - b.x * alg_floor(a.x / b.x) : 0.0,
+                      alg_ne(b.y, 0.0) ? a.y - b.y * alg_floor(a.y / b.y) : 0.0);
     return (v);
 }
 
@@ -615,15 +615,15 @@ vec2 alg_vec2muls(vec2 a, float s) {
 
 
 vec2 alg_vec2divs(vec2 a, float s) {
-    vec2 v = alg_vec2(a.x / s,
-                      a.y / s);
+    vec2 v = alg_vec2(alg_ne(s, 0.0) ? a.x / s : 0.0,
+                      alg_ne(s, 0.0) ? a.y / s : 0.0);
     return (v);
 }
 
 
 vec2 alg_vec2mods(vec2 a, float s) {
-    vec2 v = alg_vec2(a.x - s * alg_floor(a.x / s),
-                      a.y - s * alg_floor(a.y / s));
+    vec2 v = alg_vec2(alg_ne(s, 0.0) ? a.x - s * alg_floor(a.x / s) : 0.0,
+                      alg_ne(s, 0.0) ? a.y - s * alg_floor(a.y / s) : 0.0);
     return (v);
 }
 

@@ -614,19 +614,19 @@ vec4 alg_vec4mul(vec4 a, vec4 b) {
  
  
 vec4 alg_vec4div(vec4 a, vec4 b) {
-    vec4 v = alg_vec4(a.x / b.x,
-                      a.y / b.y,
-                      a.z / b.z,
-                      a.w / b.w);
+    vec4 v = alg_vec4(alg_ne(b.x, 0.0) ? a.x / b.x : 0.0,
+                      alg_ne(b.y, 0.0) ? a.y / b.y : 0.0,
+                      alg_ne(b.z, 0.0) ? a.z / b.z : 0.0,
+                      alg_ne(b.w, 0.0) ? a.w / b.w : 0.0);
     return (v);
 }
  
  
 vec4 alg_vec4mod(vec4 a, vec4 b) {
-    vec4 v = alg_vec4(a.x - b.x * alg_floor(a.x / b.x),
-                      a.y - b.y * alg_floor(a.y / b.y),
-                      a.z - b.z * alg_floor(a.z / b.z),
-                      a.w - b.w * alg_floor(a.w / b.w));
+    vec4 v = alg_vec4(alg_ne(b.x, 0.0) ? a.x - b.x * alg_floor(a.x / b.x) : 0.0,
+                      alg_ne(b.y, 0.0) ? a.y - b.y * alg_floor(a.y / b.y) : 0.0,
+                      alg_ne(b.z, 0.0) ? a.z - b.z * alg_floor(a.z / b.z) : 0.0,
+                      alg_ne(b.w, 0.0) ? a.w - b.w * alg_floor(a.w / b.w) : 0.0);
     return (v);
 }
  
@@ -659,19 +659,19 @@ vec4 alg_vec4muls(vec4 a, float s) {
  
  
 vec4 alg_vec4divs(vec4 a, float s) {
-    vec4 v = alg_vec4(a.x / s,
-                      a.y / s,
-                      a.z / s,
-                      a.w / s);
+    vec4 v = alg_vec4(alg_ne(s, 0.0) ? a.x / s : 0.0,
+                      alg_ne(s, 0.0) ? a.y / s : 0.0,
+                      alg_ne(s, 0.0) ? a.z / s : 0.0,
+                      alg_ne(s, 0.0) ? a.w / s : 0.0);
     return (v);
 }
  
  
 vec4 alg_vec4mods(vec4 a, float s) {
-    vec4 v = alg_vec4(a.x - s * alg_floor(a.x / s),
-                      a.y - s * alg_floor(a.y / s),
-                      a.z - s * alg_floor(a.z / s),
-                      a.w - s * alg_floor(a.w / s));
+    vec4 v = alg_vec4(alg_ne(s, 0.0) ? a.x - s * alg_floor(a.x / s) : 0.0,
+                      alg_ne(s, 0.0) ? a.y - s * alg_floor(a.y / s) : 0.0,
+                      alg_ne(s, 0.0) ? a.z - s * alg_floor(a.z / s) : 0.0,
+                      alg_ne(s, 0.0) ? a.w - s * alg_floor(a.w / s) : 0.0);
     return (v);
 }
  

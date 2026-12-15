@@ -531,17 +531,17 @@ ivec3 alg_ivec3mul(ivec3 a, ivec3 b) {
  
  
 ivec3 alg_ivec3div(ivec3 a, ivec3 b) {
-    ivec3 v = alg_ivec3(a.x / b.x,
-                        a.y / b.y,
-                        a.z / b.z);
+    ivec3 v = alg_ivec3(b.x != 0 ? a.x / b.x : 0,
+                        b.y != 0 ? a.y / b.y : 0,
+                        b.z != 0 ? a.z / b.z : 0);
     return (v);
 }
  
  
 ivec3 alg_ivec3mod(ivec3 a, ivec3 b) {
-    ivec3 v = alg_ivec3(a.x % b.x,
-                        a.y % b.y,
-                        a.z % b.z);
+    ivec3 v = alg_ivec3(b.x != 0 ? a.x % b.x : 0,
+                        b.y != 0 ? a.y % b.y : 0,
+                        b.z != 0 ? a.z % b.z : 0);
     return (v);
 }
  
@@ -571,17 +571,17 @@ ivec3 alg_ivec3muls(ivec3 a, int s) {
  
  
 ivec3 alg_ivec3divs(ivec3 a, int s) {
-    ivec3 v = alg_ivec3(a.x / s,
-                        a.y / s,
-                        a.z / s);
+    ivec3 v = alg_ivec3(s != 0 ? a.x / s : 0,
+                        s != 0 ? a.y / s : 0,
+                        s != 0 ? a.z / s : 0);
     return (v);
 }
  
  
 ivec3 alg_ivec3mods(ivec3 a, int s) {
-    ivec3 v = alg_ivec3(a.x % s,
-                        a.y % s,
-                        a.z % s);
+    ivec3 v = alg_ivec3(s != 0 ? a.x % s : 0,
+                        s != 0 ? a.y % s : 0,
+                        s != 0 ? a.z % s : 0);
     return (v);
 }
  
