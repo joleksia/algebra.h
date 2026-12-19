@@ -741,7 +741,7 @@ float alg_vec3dot(vec3 a, vec3 b) {
 
 
 float alg_vec3mag(vec3 a) {
-    return (sqrt(alg_vec3magsq(a, a));
+    return (sqrtf(alg_vec3magsq(a)));
 }
 
 
