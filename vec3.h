@@ -278,7 +278,7 @@ int alg_vec3le(vec3 a, vec3 b);
  * \f[value = \lVert\vec a\rVert = \sqrt{a_x^2 + a_y^2 + a_z^2}\f]
  *
  * \param[in] a 3D-vector parameter.
- * \return 3D-vector length.
+ * \return Length of `a` vector.
  *
  * \memberof vec3
  */
@@ -289,7 +289,7 @@ float alg_vec3ln(vec3 a);
  * \f[value = a_x^2 + a_y^2 + a_z^2\f]
  *
  * \param[in] a 3D-vector parameter.
- * \return 3D-vector squared-length.
+ * \return Squared-length of `a` vector.
  *
  * \memberof vec3
  */
@@ -304,7 +304,7 @@ float alg_vec3lnsq(vec3 a);
  *
  * \param[in] a 3D-vector parameter.
  * \param[in] b 3D-vector parameter.
- * \return 3D-vector distance between `a` and `b`.
+ * \return Distance between `a` and `b`.
  *
  * \memberof vec3
  */
@@ -319,7 +319,7 @@ float alg_vec3dst(vec3 a, vec3 b);
  *
  * \param[in] a 3D-vector parameter.
  * \param[in] b 3D-vector parameter.
- * \return 3D-vector squared-distance between `a` and `b`.
+ * \return Squared-distance between `a` and `b`.
  *
  * \memberof vec3
  */
@@ -332,11 +332,37 @@ float alg_vec3dstsq(vec3 a, vec3 b);
  *
  * \param[in] a 3D-vector parameter.
  * \param[in] b 3D-vector parameter.
- * \return 3D-vector dot-product of `a` and `b`.
+ * \return Dot-product of `a` and `b`.
  *
  * \memberof vec3
  */
 float alg_vec3dot(vec3 a, vec3 b);
+
+/**
+ * \f[\vec a = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f]
+ * \f[\vec b = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f]
+ * \f[value = a_x \cdot b_x + a_y \cdot b_y + a_z \cdot b_z\f]
+ *
+ * \param[in] a 3D-vector parameter.
+ * \param[in] b 3D-vector parameter.
+ * \return Magnitude of `a`.
+ *
+ * \memberof vec3
+ */
+float alg_vec3mag(vec3 a);
+
+/**
+ * \f[\vec a = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f]
+ * \f[\vec b = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f]
+ * \f[value = a_x \cdot b_x + a_y \cdot b_y + a_z \cdot b_z\f]
+ *
+ * \param[in] a 3D-vector parameter.
+ * \param[in] b 3D-vector parameter.
+ * \return Squared-magnitude of `a`.
+ *
+ * \memberof vec3
+ */
+float alg_vec3magsq(vec3 a);
  
 /**
  * \f[\vec a = \begin{bmatrix} x \\ y \\ z \end{bmatrix}\f]
@@ -688,7 +714,7 @@ int alg_vec3le(vec3 a, vec3 b) {
  
  
 float alg_vec3ln(vec3 a) {
-    return (sqrtf(a.x * a.x + a.y * a.y + a.z * a.z));
+    return (sqrtf(alg_vec3lnsq(a)));
 }
  
  
@@ -698,9 +724,7 @@ float alg_vec3lnsq(vec3 a) {
  
  
 float alg_vec3dst(vec3 a, vec3 b) {
-    return (sqrtf((a.x - b.x) * (a.x - b.x) +
-                  (a.y - b.y) * (a.y - b.y) +
-                  (a.z - b.z) * (a.z - b.z)));
+    return (sqrtf(alg_vec3dstsq(a, b)));
 }
  
  
@@ -713,6 +737,16 @@ float alg_vec3dstsq(vec3 a, vec3 b) {
  
 float alg_vec3dot(vec3 a, vec3 b) {
     return (a.x * b.x + a.y * b.y + a.z * b.z);
+}
+
+
+float alg_vec3mag(vec3 a) {
+    return (sqrt(alg_vec3magsq(a, a));
+}
+
+
+float alg_vec3magsq(vec3 a) {
+    return (alg_vec3dot(a, a));
 }
  
  
