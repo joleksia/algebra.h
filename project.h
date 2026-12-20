@@ -166,7 +166,7 @@ float alg_perps_fovy_rad(mat4 persp) {
 
 
 float alg_perps_fovy_deg(mat4 persp) {
-    return (alg_rad2deg(2.0 * atan2(1.0, persp.m11)));
+    return (alg_degrees(2.0 * atan2(1.0, persp.m11)));
 }
 
 

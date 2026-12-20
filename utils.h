@@ -1,9 +1,9 @@
 #if !defined (_algebra_utils_h_)
 # define _algebra_utils_h_ 1
 
-float alg_deg2rad(float);
+float alg_radians(float);
 
-float alg_rad2deg(float);
+float alg_degrees(float);
 
 float alg_abs(float);
 
@@ -35,43 +35,78 @@ int alg_ne(float, float);
 # if !defined (_algebra_utils_impl_h_)
 #  define _algebra_utils_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
 
-float alg_deg2rad(float f) { return (f * ALG_PI / 180.0); }
-
-float alg_rad2deg(float f) { return (f * 180.0 / ALG_PI); }
-    
-float alg_abs(float f) {
-    return (f < 0.0 ? f * -1.0 :
-                      f *  1.0); }
-
-float alg_min(float a, float b) { return (a < b ? a : b); }
-
-float alg_max(float a, float b) { return (a > b ? a : b); }
-
-float alg_clamp(float f, float lo, float hi) { return (alg_min(alg_max(f, lo), hi)); }
-
-float alg_map(float f, float lo0, float hi0, float lo1, float hi1) {
-    return ((lo1) + (f    - lo0) *
-                    (hi1  - lo1) /
-                    (hi0  - lo0));
+float alg_radians(float a) {
+    return (a * ALG_PI / 180.0);
 }
 
-float alg_fract(float f) { return (f - (int) f); }
 
-float alg_floor(float f) { return ((int) f); }
+float alg_degrees(float a) {
+    return (a * 180.0 / ALG_PI);
+}
 
-float alg_ceil(float f) { return ((int) f + 1.0); }
 
-float alg_round(float f) {
-    return ((f - (int) f) >= 0.5 ? ((int) f + 1.0) :
-                                   ((int) f + 0.0)); }
+float alg_abs(float a) {
+    return (a < 0.0 ? a * -1.0 : a);
+}
 
-float alg_lerp(float a, float b, float t) { return (a + (b - a) * t); }
 
-int alg_eq(float a, float b) { return(alg_abs(a - b) < ALG_EPSILON); }
+float alg_min(float a, float b) {
+    return (a < b ? a : b);
+}
 
-int alg_ne(float a, float b) { return(alg_abs(a - b) > ALG_EPSILON); }
+
+float alg_max(float a, float b) {
+    return (a > b ? a : b);
+}
+
+
+float alg_clamp(float a, float b, float c) {
+    return (alg_min(alg_max(a, b), c));
+}
+
+
+float alg_map(float a, float b, float c, float d, float e) {
+    return ((d) + (a - b)*
+                  (e - d)/
+                  (c - b));
+}
+
+
+float alg_fract(float a) {
+    return (a - (int) a);
+}
+
+
+float alg_floor(float a) {
+    return ((int) a);
+}
+
+
+float alg_ceil(float a) {
+    return ((int) a + 1.0);
+}
+
+
+float alg_round(float a) {
+    return ((a - (int) a) >= 0.5 ? ((int) a + 1.0) :
+                                   ((int) a + 0.0)); }
+
+
+float alg_lerp(float a, float b, float t) {
+    return (a + (b - a) * t);
+}
+
+
+int alg_eq(float a, float b) {
+    return(alg_abs(a - b) < ALG_EPSILON);
+}
+
+
+int alg_ne(float a, float b) {
+    return(alg_abs(a - b) > ALG_EPSILON);
+}
 
 # endif
 #endif
