@@ -4,6 +4,12 @@
 # include "./type/vec2.h"
 # include "./type/vec3.h"
 # include "./type/mat3.h"
+#
+# if defined (__cplusplus)
+
+extern "C" {
+
+# endif
 
 mat3 alg_mat3(float);
 
@@ -31,6 +37,12 @@ mat3 alg_mat3rotate(vec3, float);
 
 mat3 alg_mat3scale(vec3);
 
+# if defined (__cplusplus)
+
+}
+
+# endif
+#
 #endif
 
 #if defined (ALGEBRA_IMPLEMENTATION) ||\
@@ -39,6 +51,20 @@ mat3 alg_mat3scale(vec3);
 #  define _algebra_mat3_impl_h_ 1
 #
 #  include "./algebra.h"
+#
+#  if defined (__cplusplus)
+
+extern "C" {
+
+#  endif
+
+/* Forward Declare */
+
+extern float sinf(float);
+extern float cosf(float);
+extern float atan2f(float, float);
+
+/* Public API */
 
 mat3 alg_mat3(float s) {
     mat3 m;
@@ -141,5 +167,11 @@ mat3 alg_mat3scale(vec3 s) {
     return (m);
 }
 
+#  if defined (__cplusplus)
+
+}
+
+#  endif
+#
 # endif
 #endif

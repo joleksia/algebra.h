@@ -1,5 +1,11 @@
 #if !defined (_algebra_math_h_)
 # define _algebra_math_h_
+#
+# if defined (__cplusplus)
+
+extern "C" {
+
+# endif
 
 int alg_eq(float, float);
 
@@ -66,6 +72,12 @@ float alg_round(float);
 
 float alg_lerp(float, float, float);
 
+# if defined (__cplusplus)
+
+}
+
+# endif
+#
 #endif
 
 #if defined (ALGEBRA_IMPLEMENTATION) ||\
@@ -74,6 +86,12 @@ float alg_lerp(float, float, float);
 #  define _algebra_math_impl_h_
 #
 #  include "./common.h"
+#
+#  if defined (__cplusplus)
+
+extern "C" {
+
+#  endif
 
 int alg_eq(float a, float b) { return(alg_abs(a - b) < ALG_EPSILON); }
 
@@ -244,5 +262,11 @@ float alg_round(float a) {
 
 float alg_lerp(float a, float b, float t) { return (a + (b - a) * t); }
 
+#  if defined (__cplusplus)
+
+}
+
+#  endif
+#
 # endif
 #endif

@@ -3,6 +3,12 @@
 #
 # include "./type/vec2.h"
 # include "./type/mat2.h"
+#
+# if defined (__cplusplus)
+
+extern "C" {
+
+# endif
 
 mat2 alg_mat2(float);
 
@@ -28,6 +34,12 @@ float alg_mat2trace(mat2);
 
 mat2 alg_mat2rotate(float);
 
+# if defined (__cplusplus)
+
+}
+
+# endif
+#
 #endif
 
 #if defined (ALGEBRA_IMPLEMENTATION) ||\
@@ -36,6 +48,20 @@ mat2 alg_mat2rotate(float);
 #  define _algebra_mat2_impl_h_ 1
 #
 #  include "./algebra.h"
+#
+#  if defined (__cplusplus)
+
+extern "C" {
+
+#  endif
+
+/* Forward Declare */
+
+extern float sinf(float);
+extern float cosf(float);
+extern float atan2f(float, float);
+
+/* Public API */
 
 mat2 alg_mat2(float s) {
     mat2 m;
@@ -123,5 +149,11 @@ mat2 alg_mat2scale(vec2 s) {
     return (m);
 }
 
+#  if defined (__cplusplus)
+
+}
+
+#  endif
+#
 # endif
 #endif
