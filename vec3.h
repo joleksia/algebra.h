@@ -143,6 +143,16 @@ float alg_vec3dot(vec3, vec3);
 /**
  * \memberof vec3
  */
+float alg_vec3mag(vec3);
+
+/**
+ * \memberof vec3
+ */
+float alg_vec3magsq(vec3);
+
+/**
+ * \memberof vec3
+ */
 float alg_vec3det(vec3, vec3);
 
 /**
@@ -417,6 +427,16 @@ float alg_vec3dstsq(vec3 a, vec3 b) {
  
 float alg_vec3dot(vec3 a, vec3 b) {
     return (a.x * b.x + a.y * b.y + a.z * b.z);
+}
+
+
+float alg_vec3mag(vec3 a) {
+    return (alg_sqrt(alg_vec3dot(a, a)));
+}
+
+
+float alg_vec3magsq(vec3 a) {
+    return (alg_vec3dot(a, a));
 }
  
  
