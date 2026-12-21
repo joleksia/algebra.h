@@ -1,7 +1,7 @@
 # ========
 
-MK_ROOT		= $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
-MK_NAME		= algebra
+MK_ROOT	= $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
+MK_NAME	= algebra
 
 # ========
 
@@ -16,6 +16,8 @@ TYPES	= $(MK_ROOT)type/vec2.h  \
 		  $(MK_ROOT)type/mat4.h  \
 
 MODULES	= $(MK_ROOT)algebra.h \
+		  $(MK_ROOT)common.h  \
+  		  $(MK_ROOT)math.h    \
   		  $(MK_ROOT)vec2.h 	  \
   		  $(MK_ROOT)vec3.h 	  \
 		  $(MK_ROOT)vec4.h 	  \
@@ -25,8 +27,6 @@ MODULES	= $(MK_ROOT)algebra.h \
 		  $(MK_ROOT)mat2.h 	  \
 		  $(MK_ROOT)mat3.h 	  \
 		  $(MK_ROOT)mat4.h 	  \
-		  $(MK_ROOT)common.h  \
-  		  $(MK_ROOT)utils.h   \
   		  $(MK_ROOT)project.h \
 
 # ========
