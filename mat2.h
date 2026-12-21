@@ -84,7 +84,6 @@ mat2 alg_mat2rotate(float);
 #  define _algebra_mat2_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./vec2.h"
 #
 #  if defined (__cplusplus)

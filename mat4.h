@@ -90,7 +90,6 @@ mat4 alg_mat4scale(vec3);
 #  define _algebra_mat4_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./vec3.h"
 #  include "./vec4.h"
 #

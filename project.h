@@ -50,7 +50,6 @@ mat4 alg_persp_infinty(float, float, float);
 #  define _algebra_project_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./vec3.h"
 #  include "./vec4.h"
 #  include "./mat4.h"

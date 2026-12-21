@@ -90,7 +90,6 @@ mat3 alg_mat3scale(vec3);
 #  define _algebra_mat3_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./vec2.h"
 #  include "./vec3.h"
 #

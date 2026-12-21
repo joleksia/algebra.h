@@ -214,7 +214,6 @@ void alg_vec3swap(vec3 * __restrict, vec3 * __restrict);
 #  define _algebra_vec3_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./mat3.h"
 #
 #  if defined (__cplusplus)

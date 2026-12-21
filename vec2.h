@@ -219,7 +219,6 @@ void alg_vec2swap(vec2 * __restrict, vec2 * __restrict);
 #  define _algebra_vec2_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./mat2.h"
 #
 #  if defined (__cplusplus)

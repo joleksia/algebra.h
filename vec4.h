@@ -214,7 +214,6 @@ void alg_vec4swap(vec4 * __restrict, vec4 * __restrict);
 #  define _algebra_vec4_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./mat4.h"
 #
 #  if defined (__cplusplus)

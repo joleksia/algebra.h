@@ -199,7 +199,6 @@ void alg_ivec2swap(ivec2 * __restrict, ivec2 * __restrict);
 #  define _algebra_ivec2_impl_h_ 1
 #
 #  include "./common.h"
-#  include "./math.h"
 #  include "./mat2.h"
 #
 #  if defined (__cplusplus)
