@@ -1,3 +1,12 @@
+#if !defined (ALGEBRA_NO_STDLIB)
+# include <stddef.h>
+# include <stdint.h>
+#
+# include <math.h>
+#endif
+#
+#
+#
 #if !defined (_algebra_math_h_)
 # define _algebra_math_h_
 #

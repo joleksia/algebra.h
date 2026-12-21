@@ -10,28 +10,64 @@ extern "C" {
 
 # endif
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2(float);
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2init(float);
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2add(mat2, mat2);
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2sub(mat2, mat2);
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2mul(mat2, mat2);
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2mulf(mat2, float);
 
- vec2 mat2mulv(mat2, vec2);
+/**
+ * \memberof mat2
+ */
+vec2 mat2mulv(mat2, vec2);
 
+/**
+ * \memberof mat2
+ */
 int alg_mat2eq(mat2, mat2);
 
+/**
+ * \memberof mat2
+ */
 int alg_mat2ne(mat2, mat2);
 
+/**
+ * \memberof mat2
+ */
 float alg_mat2det(mat2);
 
+/**
+ * \memberof mat2
+ */
 float alg_mat2trace(mat2);
 
+/**
+ * \memberof mat2
+ */
 mat2 alg_mat2rotate(float);
 
 # if defined (__cplusplus)
@@ -47,7 +83,9 @@ mat2 alg_mat2rotate(float);
 # if !defined (_algebra_mat2_impl_h_)
 #  define _algebra_mat2_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./math.h"
+#  include "./vec2.h"
 #
 #  if defined (__cplusplus)
 

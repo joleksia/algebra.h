@@ -11,30 +11,69 @@ extern "C" {
 
 # endif
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3(float);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3add(mat3, mat3);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3sub(mat3, mat3);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3mul(mat3, mat3);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3mulf(mat3, float);
 
+/**
+ * \memberof mat3
+ */
 vec3 alg_mat3mulv(mat3, vec3);
 
+/**
+ * \memberof mat3
+ */
 int alg_mat3eq(mat3, mat3);
 
+/**
+ * \memberof mat3
+ */
 int alg_mat3ne(mat3, mat3);
 
+/**
+ * \memberof mat3
+ */
 float alg_mat3det(mat3);
 
+/**
+ * \memberof mat3
+ */
 float alg_mat3trace(mat3);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3trans(vec2, float);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3rotate(vec3, float);
 
+/**
+ * \memberof mat3
+ */
 mat3 alg_mat3scale(vec3);
 
 # if defined (__cplusplus)
@@ -50,7 +89,10 @@ mat3 alg_mat3scale(vec3);
 # if !defined (_algebra_mat3_impl_h_)
 #  define _algebra_mat3_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./math.h"
+#  include "./vec2.h"
+#  include "./vec3.h"
 #
 #  if defined (__cplusplus)
 

@@ -2,10 +2,14 @@
 # pragma once
 #endif
 #
+#
+#
 #if !defined (_algebra_h_)
 # define _algebra_h_
 #
 # include "./common.h"
+#
+# include "./math.h"
 #
 # include "./vec2.h"
 # include "./vec3.h"
@@ -20,7 +24,5 @@
 # include "./mat4.h"
 #
 # include "./project.h"
-#
-# include "./math.h"
 #
 #endif

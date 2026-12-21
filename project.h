@@ -49,7 +49,11 @@ mat4 alg_persp_infinty(float, float, float);
 # if !defined (_algebra_project_impl_h_)
 #  define _algebra_project_impl_h_ 1
 #
-#  include "./algebra.h"
+#  include "./common.h"
+#  include "./math.h"
+#  include "./vec3.h"
+#  include "./vec4.h"
+#  include "./mat4.h"
 #
 #  if defined (__cplusplus)
 
