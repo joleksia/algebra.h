@@ -4,6 +4,12 @@
 # include "./type/vec3.h"
 # include "./type/vec4.h"
 # include "./type/mat4.h"
+#
+# if defined (__cplusplus)
+
+extern "C" {
+
+# endif
 
 mat4 alg_look(vec3, vec3, vec3);
 
@@ -31,6 +37,12 @@ mat4 alg_persp_default(float);
 
 mat4 alg_persp_infinty(float, float, float);
 
+# if defined (__cplusplus)
+
+}
+
+# endif
+#
 #endif
 
 #if defined (ALGEBRA_IMPLEMENTATION)
@@ -38,6 +50,21 @@ mat4 alg_persp_infinty(float, float, float);
 #  define _algebra_project_impl_h_ 1
 #
 #  include "./algebra.h"
+#
+#  if defined (__cplusplus)
+
+extern "C" {
+
+#  endif
+
+/* Forward Declare */
+
+extern float sinf(float);
+extern float cosf(float);
+extern float tanf(float);
+extern float atan2f(float, float);
+
+/* Public API */
 
 mat4 alg_look(vec3 position, vec3 direction, vec3 up) {
     /* get 'target' vector */
@@ -156,17 +183,17 @@ mat4 alg_ortho_aabb(vec3 aabb[2]) {
 
 
 float alg_perps_fovy(mat4 persp) {
-    return (2.0 * atan2(1.0, persp.m11));
+    return (2.0 * atan2f(1.0, persp.m11));
 }
 
 
 float alg_perps_fovy_rad(mat4 persp) {
-    return (2.0 * atan2(1.0, persp.m11));
+    return (2.0 * atan2f(1.0, persp.m11));
 }
 
 
 float alg_perps_fovy_deg(mat4 persp) {
-    return (alg_degrees(2.0 * atan2(1.0, persp.m11)));
+    return (alg_deg(2.0 * atan2f(1.0, persp.m11)));
 }
 
 
@@ -218,5 +245,11 @@ mat4 alg_persp_infinty(float fovy, float aspect, float near) {
     return (m);
 }
 
+#  if defined (__cplusplus)
+
+}
+
+#  endif
+#
 # endif
 #endif
