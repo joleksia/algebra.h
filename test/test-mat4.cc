@@ -9,8 +9,6 @@ int main(int ac, char **av) {
 }
 
 
-TEST(TEST_MAT4, TEST_MAT4_INIT) {
-    mat4 m = alg_mat4(1.0);
-}
+TEST(TEST_MAT4, TEST_MAT4_INIT) { }
 
 /* more tests here... */

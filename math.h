@@ -48,7 +48,7 @@ int alg_ipow(int, int);
 
 int alg_isq(int);
 
-int alg_isqrt(int);
+float alg_isqrt(int);
 
 int alg_ifib(int);
 
@@ -186,22 +186,19 @@ int alg_ipow(int a, int e) {
 
 int alg_isq(int a) { return (alg_ipow(a, 2)); }
 
-int alg_isqrt(int a) {
+float alg_isqrt(int a) {
     /* case : negative or zero 'a' */
     if (a <= 0) { return (0); }
 
-    int v = 1;
-    int d = 0;
+    float v = 1.0;
     while (1) {
         /* 'break' case */
-        int nv = (v + 1LL * a / v) >> 1;
-        if (nv == v || (nv > v && d)) {
+        if (alg_abs((v * v) / a - 1) < ALG_EPSILON) {
             break;
         }
-
+        
         /* proceed... */
-        d = nv < v;        
-        v = nv;
+        v = ((a / v) + v) / 2;
     }
 
     return (v);
