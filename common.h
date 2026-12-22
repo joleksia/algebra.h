@@ -286,15 +286,19 @@ void alg_iswap(int * __restrict a, int * __restrict b) {
 }
 
 
-float alg_fract(float a) { return (a - (int) a); }
+float alg_fract(float a) { return (a - alg_floor(a)); }
 
-float alg_floor(float a) { return ((int) a); }
+float alg_floor(float a) {
+    int i = (int) a;
+    return ((float) (i - (a < (float) i)));
+}
 
-float alg_ceil(float a) { return ((int) a + 1.0); }
+float alg_ceil(float a) { return (-alg_floor(-a)); }
 
 float alg_round(float a) {
-    return ((a - (int) a) >= 0.5 ? ((int) a + 1.0) :
-                                   ((int) a + 0.0));
+    float _abs = alg_abs(a),
+          _sgn = alg_sign(a);
+    return (_sgn * alg_floor(_abs + 0.5));
 }
 
 
